@@ -1,0 +1,11 @@
+# Secretos y estado local
+.env
+.env.*
+*.key
+*.pem
+secrets/
+.aws/
+
+# Artefactos temporales
+tmp/
+*.log

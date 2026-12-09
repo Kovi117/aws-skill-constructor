@@ -1,0 +1,32 @@
+# Proyecto: AWS Skill Constructor
+
+Objetivo: ruta de laboratorio práctico del curso AWS Cloud Practitioner Essentials (13 módulos) con tutor local, emuladores de AWS y evaluación objetiva.
+
+Repositorio: https://github.com/Kovi117/aws-skill-constructor (privado).
+
+## Estado
+
+> [!info] Estado actual (2026-12-08)
+> - Plan aprobado por el usuario. Fase 0 completada y fase 1 completada.
+> - Decisiones: AWS Emulator oficial como principal + Floci de respaldo; AWS CLI v2 oficial; tutor sobre qwen3.5:4b; ritmo libre sin calendario.
+> - Entorno listo: AWS CLI 2.43.4; AWS Emulator 1.0.1111 en https://127.0.0.1:9297; Floci 2.6.0 en http://127.0.0.1:4566; smoke tests OK (STS, S3, DynamoDB, IAM). Detalle en `SECURITY_BASELINE.md`.
+> - Mempalace disponible y operativo; la skill `security-baseline-check` está disponible y se aplicó a las imágenes.
+> - Tutor `aws-tutor` creado en Ollama desde `tutor/Modelfile` (qwen3.5:4b, contexto 16k) y probado con el prompt "iniciar".
+> - Todas las imágenes en uso salen del registry local `127.0.0.1:5000` (excepción: `registry:2`, que es el propio registry). El MCP de mempalace apunta a la imagen local en `opencode.jsonc`.
+
+## Principios
+
+- Emulador local primero: nunca gastar créditos por defecto; consola real de AWS solo lectura y solo donde aporta (facturación, soporte, infraestructura global).
+- Todo lab se valida contra el emulador real antes de publicarse. Si una operación no se emula, se declara y se sustituye por diagrama + documentación.
+- Evidencia literal: cada lab se evalúa con salidas de comandos y `scripts/verify-labXX.ps1`, no con impresiones.
+- Credenciales dummy locales; jamás claves reales de AWS en el proyecto.
+- Imágenes fijadas por versión y digest; emuladores escuchando solo en 127.0.0.1.
+- Cada pieza de terceros pasa por `security-baseline-check` y queda registrada en `SECURITY_BASELINE.md`.
+
+## Pendientes
+
+- Construir y validar el entorno de emuladores (fase 1).
+- Escribir los labs en tandas de 2 o 3 con revisión del usuario.
+- Crear el Modelfile del tutor y probarlo con Ollama.
+- Generar el artefacto HTML y las notas de Obsidian.
+- Examen final, calificación y memoria del proyecto en mempalace.
