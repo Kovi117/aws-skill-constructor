@@ -1,3 +1,9 @@
+---
+tags:
+  - project/aws-skill-constructor
+  - docs/lab
+  - lab/01-fundaciones
+---
 # Lab 1: fundaciones de identidad, regiones y almacenamiento
 
 - Módulos del curso: Introduction to the Cloud (1) y Going Global (4).
@@ -118,3 +124,7 @@ aws iam delete-user --user-name nimbus-analyst
 aws iam delete-role --role-name nimbus-app-role
 aws s3 rb s3://$bucket --force
 ```
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[labs/00-setup/README|Lab 0]] · [[tutor/README|Tutor AWS]]

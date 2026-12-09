@@ -1,3 +1,8 @@
+---
+tags:
+  - project/aws-skill-constructor
+  - docs/agents
+---
 # Proyecto: AWS Skill Constructor
 
 Objetivo: ruta de laboratorio práctico del curso AWS Cloud Practitioner Essentials (13 módulos) con tutor local, emuladores de AWS y evaluación objetiva.
@@ -32,3 +37,7 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 - Crear el Modelfile del tutor y probarlo con Ollama.
 - Generar el artefacto HTML y las notas de Obsidian.
 - Examen final, calificación y memoria del proyecto en mempalace.
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[SECURITY_BASELINE]]

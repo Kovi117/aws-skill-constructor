@@ -56,3 +56,7 @@ Fecha de las auditorías: 2026-12-08. Máquina: Windows 11, Docker 29.10.1.
 | Floci 2.6.0 | http://127.0.0.1:4566 | OK | OK | OK | OK |
 
 Credenciales dummy: el emulador oficial las genera en `~\.aws\emulator\9297\emulator_credentials` (fuera del repo); Floci usa `test`/`test`.
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[AGENTS]]

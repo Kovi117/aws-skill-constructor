@@ -1,3 +1,9 @@
+---
+tags:
+  - project/aws-skill-constructor
+  - docs/lab
+  - lab/00-setup
+---
 # Lab 0: prepara tu estación de trabajo
 
 - Módulo del curso: Introduction to the Cloud (módulo 1).
@@ -94,3 +100,7 @@ Para aprobar: 70 o más. El tutor no desbloquea el Lab 1 sin aprobar este.
 ## Limpieza
 
 `.\scripts\stop-emuladores.ps1` detiene ambos emuladores (los recursos en memoria se pierden). El estado del emulador oficial se conserva en `%USERPROFILE%\.aws\emulator`.
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[labs/01-fundaciones/README|Lab 1]] · [[tutor/README|Tutor AWS]]

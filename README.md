@@ -1,3 +1,8 @@
+---
+tags:
+  - project/aws-skill-constructor
+  - docs/index
+---
 # AWS Skill Constructor
 
 Laboratorio práctico del curso **AWS Cloud Practitioner Essentials** (AWS Skill Builder, 13 módulos), con tutor local de AWS, emuladores de AWS en tu máquina y evaluación objetiva por rúbrica.
@@ -87,3 +92,7 @@ Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, r�
 - `PLAN.md`: diseño completo, ruta de labs y criterios de evaluación.
 - `AGENTS.md`: estado, principios y pendientes.
 - `SECURITY_BASELINE.md`: línea base de seguridad de las piezas usadas.
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[labs/00-setup/README|Lab 0]] · [[labs/01-fundaciones/README|Lab 1]] · [[tutor/README|Tutor AWS]]

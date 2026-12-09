@@ -1,3 +1,8 @@
+---
+tags:
+  - project/aws-skill-constructor
+  - docs/plan
+---
 # Plan: ruta práctica de AWS Cloud Practitioner Essentials
 
 Estado: aprobado el 2026-12-08. Fases 0 y 1 en ejecución.
@@ -121,3 +126,7 @@ AWS Skill constructor\
 - Cada lab incluye README, script de verificación, solución, diagrama y rúbrica.
 - Todo comando documentado corre contra los emuladores fijados por digest.
 - `SECURITY_BASELINE.md` con veredicto explícito de cada pieza usada.
+
+---
+
+> Conexiones: [[AWS Skill constructor]] · [[AGENTS]] · [[SECURITY_BASELINE]] · [[labs/00-setup/README|Lab 0]] · [[labs/01-fundaciones/README|Lab 1]]

@@ -10,14 +10,18 @@ Mapa de contenido del proyecto: ruta práctica de AWS Cloud Practitioner Essenti
 > [!info] Qué es
 > Curso de AWS reforzado con laboratorios verificables sobre emuladores locales, un tutor de AWS en Ollama y evaluación por rúbrica.
 
-- Repositorio de trabajo: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor` (esta carpeta, legible por Obsidian)
-- Plan completo: `PLAN.md` en el repositorio
-- Estado y principios: `AGENTS.md` en el repositorio
-- Seguridad: `SECURITY_BASELINE.md` en el repositorio
+## Documentación del proyecto
 
-## Notas
+- [[PLAN|Plan completo]]
+- [[AGENTS|Estado y principios]]
+- [[SECURITY_BASELINE|Línea base de seguridad]]
+- [[AWS Skill constructor/README|README del repositorio]]
+- [[tutor/README|Tutor AWS (Ollama)]]
 
-- [[Modulos del curso]] (pendiente)
+## Laboratorios
+
+- [[labs/00-setup/README|Lab 0: prepara tu estación de trabajo]]
+- [[labs/01-fundaciones/README|Lab 1: fundaciones IAM, regiones y S3]]
 
 > [!tip] Cómo estudiar
 > Una sesión = un lab: lee el módulo en Skill Builder, completa el lab, envía la evidencia al tutor y corrige antes de avanzar.
