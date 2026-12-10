@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c945e3ac-2874-4e3e-8c97-d3154a74ca75",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\workflow-migracion-7rs-20261209-221629\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\migracion-7rs.html",
+  "specification": {
+    "sha256": "b6a0cfbfe006793c8be396dbe58e374885e327c5c7c3fabcc10c4316e7824ae6",
+    "bytes": 3169
+  },
+  "artifact": {
+    "sha256": "2829b0ae46afd6af21ff977f8621e6af3fd38c7f21ec28646e1a5d38cf56fc18",
+    "bytes": 940422
+  }
+}

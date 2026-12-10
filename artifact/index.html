@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Skill Constructor · Cuaderno de laboratorio</title>
+<style>
+  :root {
+    --bg: #f7f7f4; --panel: #ffffff; --text: #1c1e21; --muted: #5b6470;
+    --line: #dde1e6; --accent: #0b6e4f; --accent-2: #0b5cad; --warn: #a15c00;
+    --code-bg: #f0f2f5; --pill: #e8f1ec; --pill-text: #0b6e4f;
+  }
+  html[data-theme="dark"] {
+    --bg: #14171a; --panel: #1c2126; --text: #e6e9ec; --muted: #9aa4ae;
+    --line: #2c343b; --accent: #57c99e; --accent-2: #6cb2f0; --warn: #e0a458;
+    --code-bg: #101417; --pill: #163329; --pill-text: #7fd9b4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header.top { padding: 28px 20px 12px; max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 20px 60px; }
+  h2 { font-size: 20px; margin: 34px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  .pct { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  article.lab { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  article.lab h3 { margin: 0 0 4px; font-size: 16px; }
+  .pill { display: inline-block; background: var(--pill); color: var(--pill-text); border-radius: 999px; font-size: 12px; padding: 1px 9px; margin-left: 6px; vertical-align: middle; }
+  article.lab p { margin: 5px 0 8px; color: var(--muted); font-size: 14px; }
+  .done { display: flex; gap: 7px; align-items: center; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  details { border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; padding: 6px 10px; }
+  details summary { cursor: pointer; font-size: 14px; color: var(--accent-2); }
+  details[open] { background: var(--code-bg); }
+  details ul { margin: 8px 0; padding-left: 20px; }
+  pre { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; }
+  a { color: var(--accent-2); }
+  .links { font-size: 13px; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+  th { background: var(--panel); }
+  .note { border-left: 3px solid var(--warn); padding: 6px 12px; background: var(--panel); border-radius: 0 8px 8px 0; font-size: 14px; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>AWS Skill Constructor</h1>
+  <p class="sub">Cuaderno de laboratorio del curso AWS Cloud Practitioner Essentials. Tips y soluciones plegados: ábrelos solo cuando los necesites.</p>
+  <div class="toolbar">
+    <button id="theme">Modo oscuro</button>
+    <button id="reset">Reiniciar progreso</button>
+    <span class="pct" id="progress"></span>
+  </div>
+</header>
+<main>
+
+<h2>Ruta de aprendizaje</h2>
+<p>Los 13 módulos del curso repartidos en 10 labs, un examen medio y un capstone. Cada lab se aprueba con 70/100 o más y rúbrica de 40 funcional, 25 buenas prácticas, 20 concepto y 15 documentación.</p>
+<p class="links"><a href="diagrams/ruta-de-aprendizaje.html">Diagrama de la ruta</a></p>
+
+<div class="grid" id="labs">
+  <article class="lab">
+    <h3>Lab 0: entorno<span class="pill">setup</span></h3>
+    <p>Arrancar emuladores, cargar credenciales dummy y primeros comandos con la CLI.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>.\scripts\start-emuladores.ps1
+Set-ExecutionPolicy -Scope Process Bypass -Force
+. .\scripts\use-aws-emulator.ps1
+aws sts get-caller-identity</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>Las credenciales del emulador viven en <code>%USERPROFILE%\.aws\emulator</code>, fuera del repo.</li>
+      <li>Si <code>aws</code> no se reconoce, abre una terminal nueva.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab00.ps1: 4 PASS, 0 FAIL</pre></details>
+    <label class="done"><input type="checkbox" data-lab="0"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 1: fundaciones<span class="pill">módulos 1, 4</span></h3>
+    <p>IAM global, S3 regional, usuario, grupo, política mínima y rol.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws iam create-group --group-name nimbus-readers
+aws iam create-user --user-name nimbus-analyst
+aws iam add-user-to-group --user-name nimbus-analyst --group-name nimbus-readers
+aws iam create-policy --policy-name nimbus-s3-read --policy-document file://...
+aws iam attach-group-policy --group-name nimbus-readers --policy-arn $policyArn
+aws iam create-role --role-name nimbus-app-role --assume-role-policy-document file://...</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>Los permisos van al grupo, no al usuario.</li>
+      <li>JSON por archivo (<code>file://</code>): PowerShell 5.1 rompe las comillas.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab01.ps1: 7 PASS, 0 FAIL</pre></details>
+    <label class="done"><input type="checkbox" data-lab="1"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 2: cómputo<span class="pill">módulos 2, 3</span></h3>
+    <p>EC2 (máquina virtual) frente a Lambda (serverless), ejecutadas de verdad en el emulador.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws ec2 run-instances --image-id ami-0123456789abcdef0 --instance-type t3.micro --tag-specifications "ResourceType=instance,Tags=[{Key=Project,Value=Nimbus}]"
+aws lambda create-function --function-name nimbus-hello --runtime python3.12 --role $roleArn --handler index.handler --zip-file fileb://...
+aws lambda invoke --function-name nimbus-hello --payload fileb://payload.json out.json --cli-binary-format raw-in-base64-out</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>EC2: tú parcheas el SO y escalas; Lambda: AWS lo hace y pagas por invocación.</li>
+      <li>El emulador ejecuta el handler de verdad.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab02.ps1: 6 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/computo-ec2-vs-lambda.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="2"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 3: redes<span class="pill">módulo 5</span></h3>
+    <p>VPC, subred pública y privada, Internet Gateway, tabla de rutas y security group.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws ec2 create-vpc --cidr-block 10.0.0.0/16
+aws ec2 create-subnet --vpc-id $vpc --cidr-block 10.0.1.0/24
+aws ec2 attach-internet-gateway --internet-gateway-id $igw --vpc-id $vpc
+aws ec2 create-route --route-table-id $rt --destination-cidr-block 0.0.0.0/0 --gateway-id $igw
+aws ec2 authorize-security-group-ingress --group-id $sg --protocol tcp --port 5432 --cidr 10.0.1.0/24</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>Pública = su tabla de rutas llega al IGW.</li>
+      <li><code>--group-name</code> solo funciona en la VPC por defecto: usa <code>--group-id</code>.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab03.ps1: 6 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/vpc-nimbus.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="3"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 4: almacenamiento<span class="pill">módulo 6</span></h3>
+    <p>S3 avanzado: versionado, lifecycle, cifrado, política mínima, public access block y sitio estático.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws s3api put-bucket-versioning --bucket $bucket --versioning-configuration Status=Enabled
+aws s3api put-bucket-lifecycle-configuration --bucket $bucket --lifecycle-configuration file://lifecycle.json
+aws s3api put-bucket-encryption --bucket $bucket --server-side-encryption-configuration file://enc.json
+aws s3api put-bucket-policy --bucket $bucket --policy file://policy.json
+aws s3api put-bucket-website --bucket $bucket --website-configuration file://website.json</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>Borrar un objeto versionado crea un delete marker, no destruye.</li>
+      <li><code>rb --force</code> no borra versiones.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab04.ps1: 8 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/s3-reportes.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="4"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 5: bases de datos<span class="pill">módulo 7</span></h3>
+    <p>DynamoDB con clave compuesta y GSI, backup, y ciclo de vida de una instancia RDS PostgreSQL.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws dynamodb create-table --table-name nimbus-metrics --key-schema AttributeName=pk,KeyType=HASH AttributeName=sk,KeyType=RANGE --global-secondary-indexes "IndexName=por-cliente,..."
+aws dynamodb wait table-exists --table-name nimbus-metrics
+aws dynamodb query --table-name nimbus-metrics --index-name por-cliente --key-condition-expression "cliente = :c" --expression-attribute-values file://vals.json
+aws rds create-db-instance --db-instance-identifier nimbus-db --engine postgres --db-instance-class db.t3.micro
+aws rds wait db-instance-available --db-instance-identifier nimbus-db</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>Escribir antes de que la tabla esté ACTIVE da ResourceNotFoundException: usa el waiter.</li>
+      <li>El emulador administra RDS pero no arranca el motor: no hay SQL real.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab05.ps1: 5 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/bases-de-datos.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="5"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 6: analítica<span class="pill">módulo 8</span></h3>
+    <p>Data lake: CSV en S3, tabla en Glue Data Catalog y consulta SQL agregada con Athena.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws glue create-database --database-input Name=nimbus-lab06
+aws glue create-table --database-name nimbus-lab06 --table-input file://glue-table.json
+$q = aws athena start-query-execution --query-string "SELECT cliente, SUM(total) FROM ventas GROUP BY cliente" --query-execution-context Database=nimbus-lab06 --result-configuration OutputLocation=s3://$bucket/results/ --query QueryExecutionId --output text
+aws athena get-query-results --query-execution-id $q</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>El emulador no omite la cabecera del CSV: usa CSV sin cabecera.</li>
+      <li>Glue guarda metadatos; los datos viven en S3.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab06.ps1: 5 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/analitica-data-lake.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="6"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 7: seguridad<span class="pill">módulo 9</span></h3>
+    <p>Mínimo privilegio comprobado (denegar y luego permitir), KMS y CloudTrail.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws iam create-access-key --user-name nimbus-auditor
+aws s3 ls   # AccessDenied
+aws iam attach-user-policy --user-name nimbus-auditor --policy-arn $pArn
+aws s3 ls   # permitido
+aws kms create-key
+aws kms encrypt --key-id alias/nimbus-lab --plaintext "dato" --cli-binary-format raw-in-base64-out
+aws s3api put-bucket-policy --bucket $bucket --policy file://trail-policy.json
+aws cloudtrail create-trail --name nimbus-trail --s3-bucket-name $bucket
+aws cloudtrail start-logging --name nimbus-trail</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>KMS devuelve blobs en base64: decodifícalos.</li>
+      <li>CloudTrail necesita permiso en el bucket de logs o falla al crear el trail.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab07.ps1: 5 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/seguridad-capas.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="7"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 8: operación<span class="pill">módulo 10</span></h3>
+    <p>Métrica custom, alarma con acción SNS, cola SQS y logs centralizados.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws sns create-topic --name nimbus-alertas
+aws sqs create-queue --queue-name nimbus-cola
+aws sns subscribe --topic-arn $topic --protocol sqs --notification-endpoint $qarn
+aws cloudwatch put-metric-data --namespace Nimbus/Lab --metric-name Latencia --value 120
+aws cloudwatch put-metric-alarm --alarm-name latencia-alta --metric-name Latencia --namespace Nimbus/Lab --threshold 100 --comparison-operator GreaterThanThreshold --evaluation-periods 1 --alarm-actions $topic
+aws logs create-log-group --log-group-name /nimbus/app</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>La alarma evalúa el umbral de verdad: con 120 &gt; 100 pasa a ALARM.</li>
+      <li>SNS no entrega a SQS en el emulador: se valida la configuración.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab08.ps1: 5 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/operacion-observabilidad.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="8"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Lab 9: costos y migración<span class="pill">módulos 11, 12</span></h3>
+    <p>Estimación mensual, comparación de escenarios y las 7 Rs por componente.</p>
+    <details><summary>Qué entregar</summary>
+      <ul><li>Tabla con 6 o más recursos y subtotal en USD.</li>
+      <li>Escenario A (todo EC2) frente a B (serverless), con recomendación.</li>
+      <li>4 o más componentes mapeados a rehost, replatform, repurchase, refactor, relocate, retain o retire.</li></ul>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>TCO no es la factura: cuenta personas, licencias y datacenter.</li>
+      <li>Anota la fecha en que consultaste los precios.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-lab09.ps1: 8 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/migracion-7rs.html">Diagrama del módulo</a></p>
+    <label class="done"><input type="checkbox" data-lab="9"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Examen medio<span class="pill">módulos 1-7</span></h3>
+    <p>10 preguntas conceptuales con respuesta plegada y un reto práctico de staging verificado por script.</p>
+    <details><summary>Tip</summary>
+      <ul><li>Responde antes de abrir la respuesta.</li>
+      <li>El reto vale 50 puntos: 4 comprobaciones de 12.5.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-examen-medio.ps1: 4 PASS, 0 FAIL (50/50)</pre></details>
+    <label class="done"><input type="checkbox" data-lab="mid"> completado</label>
+  </article>
+
+  <article class="lab">
+    <h3>Capstone: pedidos<span class="pill">módulo 13</span></h3>
+    <p>Pipeline event-driven real: SQS → Lambda → DynamoDB + SNS, con informe Well-Architected.</p>
+    <details><summary>Comandos clave</summary>
+      <pre>aws lambda create-event-source-mapping --function-name nimbus-procesador --event-source-arn $qarn --batch-size 1
+aws sqs send-message --queue-url $queue --message-body "file://$dir/p1.json"
+.\labs\capstone\verify-capstone.ps1</pre>
+    </details>
+    <details><summary>Tip</summary>
+      <ul><li>El cuerpo del mensaje va en archivo (<code>file://</code>): PowerShell 5.1 rompe el JSON si va en línea.</li>
+      <li>El verificador reintenta hasta 30 s: el procesamiento es asíncrono.</li></ul>
+    </details>
+    <details><summary>Solución esperada</summary><pre>verify-capstone.ps1: 6 PASS, 0 FAIL</pre></details>
+    <p class="links"><a href="diagrams/capstone-pedidos.html">Diagrama del capstone</a></p>
+    <label class="done"><input type="checkbox" data-lab="cap"> completado</label>
+  </article>
+</div>
+
+<h2>Entorno de prueba</h2>
+<table>
+  <tr><th>Emulador</th><th>Endpoint</th><th>Para qué</th></tr>
+  <tr><td>AWS Emulator oficial</td><td><code>https://127.0.0.1:9297</code></td><td>Principal: ejecuta Lambda, evalúa IAM y alarmas</td></tr>
+  <tr><td>Floci</td><td><code>http://127.0.0.1:4566</code></td><td>Respaldo: más servicios y data plane</td></tr>
+</table>
+<div class="note">Ninguno es AWS real: no se practican facturación, soporte ni regiones reales. Los emuladores solo escuchan en 127.0.0.1 y usan credenciales dummy.</div>
+
+<h2>Cheat sheet</h2>
+<details><summary>Abrir</summary>
+<pre>.\scripts\start-emuladores.ps1
+. .\scripts\use-aws-emulator.ps1    # o use-floci.ps1
+aws sts get-caller-identity
+
+# S3
+aws s3 mb s3://mi-bucket
+aws s3 ls
+aws s3 cp archivo.txt s3://mi-bucket/
+
+# DynamoDB
+aws dynamodb list-tables
+aws dynamodb scan --table-name mi-tabla
+
+# EC2
+aws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name]"
+
+# Lambda
+aws lambda list-functions --query "Functions[].FunctionName"
+
+# Logs y métricas
+aws logs describe-log-groups
+aws cloudwatch list-metrics
+
+# IAM
+aws iam list-users
+aws iam list-attached-user-policies --user-name mi-usuario</pre>
+</details>
+
+<h2>Mini quiz</h2>
+<details><summary>1. ¿Cuál es global: IAM o S3?</summary><p>IAM. S3 es regional (el nombre del bucket es único global).</p></details>
+<details><summary>2. ¿Qué hace pública a una subred?</summary><p>Que su tabla de rutas tenga 0.0.0.0/0 hacia un Internet Gateway.</p></details>
+<details><summary>3. ¿Qué ocurre al borrar un objeto versionado?</summary><p>Se crea un delete marker; las versiones anteriores siguen recuperables.</p></details>
+<details><summary>4. ¿Cuándo EC2 y cuándo Lambda?</summary><p>EC2 para carga constante o estado propio; Lambda para eventos esporádicos o picos.</p></details>
+<details><summary>5. ¿Qué tres capas tiene el capstone?</summary><p>Mensajería (SQS/SNS), cómputo (Lambda) y datos (DynamoDB), con observabilidad en CloudWatch.</p></details>
+
+</main>
+<footer>
+  AWS Skill Constructor · El progreso y el tema se guardan en localStorage de este navegador (el artefacto es estático, sin servidor).
+</footer>
+<script>
+  // Tema y progreso en localStorage: este artefacto es estatico y no tiene servidor donde guardarlos.
+  const root = document.documentElement;
+  const stored = localStorage.getItem("theme");
+  if (stored) root.dataset.theme = stored;
+  const themeBtn = document.getElementById("theme");
+  function paintTheme() {
+    const dark = root.dataset.theme === "dark";
+    themeBtn.textContent = dark ? "Modo claro" : "Modo oscuro";
+  }
+  paintTheme();
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+    paintTheme();
+  });
+
+  const boxes = Array.from(document.querySelectorAll("input[data-lab]"));
+  const prog = document.getElementById("progress");
+  function paintProgress() {
+    const done = boxes.filter(b => b.checked).length;
+    prog.textContent = done + " de " + boxes.length + " completados";
+  }
+  boxes.forEach(box => {
+    box.checked = localStorage.getItem("lab-" + box.dataset.lab) === "1";
+    box.addEventListener("change", () => {
+      localStorage.setItem("lab-" + box.dataset.lab, box.checked ? "1" : "0");
+      paintProgress();
+    });
+  });
+  paintProgress();
+  document.getElementById("reset").addEventListener("click", () => {
+    boxes.forEach(b => { b.checked = false; localStorage.removeItem("lab-" + b.dataset.lab); });
+    paintProgress();
+  });
+</script>
+</body>
+</html>

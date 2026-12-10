@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8287ec59-86a4-441c-b698-b3c184e848e8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-capstone-pedidos-20261209-223507\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\capstone-pedidos.html",
+  "specification": {
+    "sha256": "74fae1ac4980f125296a0e93b749d15338f4770e59ccb61c865cc71cdc0d0191",
+    "bytes": 2711
+  },
+  "artifact": {
+    "sha256": "7fd45e39d1346423a0532b068aa8ac99946309710121d9db4224022e06f0ff96",
+    "bytes": 943594
+  }
+}

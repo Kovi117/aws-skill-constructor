@@ -26,7 +26,7 @@ AWS Skill constructor\
   tutor\        Modelfile del tutor AWS (Ollama)
   labs\         00-setup\, 01-fundaciones\, ...
   scripts\      arranque de emuladores, entornos y verificadores
-  artifact\     cuaderno interactivo (pendiente)
+  artifact\     cuaderno interactivo (index.html) y diagramas HTML
   docs\         runbooks
 ```
 
@@ -72,6 +72,9 @@ AWS Skill constructor\
 | [Lab 6](labs/06-analitica/README.md) | Analítica: S3 + Glue + Athena | 8 |
 | [Lab 7](labs/07-seguridad/README.md) | Seguridad: IAM fino, KMS y CloudTrail | 9 |
 | [Lab 8](labs/08-operacion/README.md) | Monitoreo: CloudWatch, SNS y SQS | 10 |
+| [Lab 9](labs/09-costos/README.md) | Costos y migración: estimación y 7 Rs | 11 y 12 |
+| [Examen medio](labs/examen-medio/README.md) | 10 preguntas + reto práctico de staging | 1 a 7 |
+| [Capstone](labs/capstone/README.md) | Mini app event-driven + informe Well-Architected | 13 |
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 

@@ -29,6 +29,9 @@ Mapa de contenido del proyecto: ruta práctica de AWS Cloud Practitioner Essenti
 - [[labs/06-analitica/README|Lab 6: analítica S3, Glue y Athena]]
 - [[labs/07-seguridad/README|Lab 7: seguridad IAM, KMS y CloudTrail]]
 - [[labs/08-operacion/README|Lab 8: monitoreo CloudWatch, SNS y SQS]]
+- [[labs/09-costos/README|Lab 9: costos y migración con las 7 Rs]]
+- [[labs/examen-medio/README|Examen medio (módulos 1 a 7)]]
+- [[labs/capstone/README|Capstone: pedidos event-driven y Well-Architected]]
 
 > [!tip] Cómo estudiar
 > Una sesión = un lab: lee el módulo en Skill Builder, completa el lab, envía la evidencia al tutor y corrige antes de avanzar.
