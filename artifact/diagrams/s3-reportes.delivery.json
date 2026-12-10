@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "aa137b53-2123-40a9-8667-c8ac67f873a1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-s3-reportes-20261209-211043\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\s3-reportes.html",
+  "specification": {
+    "sha256": "e02cd6b6c79e148df69c13652d440b867717673477ec47ec21d231d28a975f1a",
+    "bytes": 2139
+  },
+  "artifact": {
+    "sha256": "b12eb980562af25c3debd1cb261503adeb0d6eaeb14654d66e5fb2e40a07116f",
+    "bytes": 938283
+  }
+}

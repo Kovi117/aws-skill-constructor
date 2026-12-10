@@ -22,6 +22,7 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 > - Todas las imágenes en uso salen del registry local `127.0.0.1:5000` (excepción: `registry:2`, que es el propio registry). El MCP de mempalace apunta a la imagen local en `opencode.jsonc`.
 > - Primer diagrama del curso generado con `archify` (workflow de la ruta de aprendizaje): `artifact/diagrams/ruta-de-aprendizaje.html`, validado en navegador. Fuente en `.archify/` (local, ignorado por git).
 > - Labs 2 (cómputo EC2/Lambda) y 3 (VPC) escritos, probados de punta a punta contra el emulador oficial (6/6 PASS cada verificador) y con diagramas validados: `artifact/diagrams/computo-ec2-vs-lambda.html` y `artifact/diagrams/vpc-nimbus.html`.
+> - Lab 4 (S3 avanzado) escrito y probado (8/8 PASS): versionado, lifecycle, cifrado, política acotada, public access block y sitio estático; diagrama `artifact/diagrams/s3-reportes.html` validado.
 
 ## Principios
 

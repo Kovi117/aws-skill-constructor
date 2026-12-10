@@ -24,6 +24,7 @@ Mapa de contenido del proyecto: ruta práctica de AWS Cloud Practitioner Essenti
 - [[labs/01-fundaciones/README|Lab 1: fundaciones IAM, regiones y S3]]
 - [[labs/02-computo/README|Lab 2: cómputo EC2 vs Lambda]]
 - [[labs/03-redes/README|Lab 3: redes VPC y security groups]]
+- [[labs/04-almacenamiento/README|Lab 4: almacenamiento avanzado con S3]]
 
 > [!tip] Cómo estudiar
 > Una sesión = un lab: lee el módulo en Skill Builder, completa el lab, envía la evidencia al tutor y corrige antes de avanzar.
