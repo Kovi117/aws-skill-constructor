@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "09aabd05-efc1-416a-b228-1b078a6e0e81",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-bases-de-datos-20261209-211837\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\bases-de-datos.html",
+  "specification": {
+    "sha256": "10081c9df152c5005eedfd5f3bc1d77689de1f7d683d7e92de172107d0d1bc55",
+    "bytes": 2063
+  },
+  "artifact": {
+    "sha256": "45fe992e53ebf5136b2a486a6d42e7c0aa90bc0274bf397fd0d77d2723899433",
+    "bytes": 936296
+  }
+}

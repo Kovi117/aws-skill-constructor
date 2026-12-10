@@ -68,6 +68,7 @@ AWS Skill constructor\
 | [Lab 2](labs/02-computo/README.md) | Cómputo: EC2 vs Lambda | 2 y 3 |
 | [Lab 3](labs/03-redes/README.md) | Redes: VPC, subredes y security groups | 5 |
 | [Lab 4](labs/04-almacenamiento/README.md) | S3 avanzado: versionado, lifecycle, cifrado y política | 6 |
+| [Lab 5](labs/05-bases-de-datos/README.md) | Bases de datos: DynamoDB y RDS | 7 |
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 
