@@ -26,6 +26,7 @@ Mapa de contenido del proyecto: ruta práctica de AWS Cloud Practitioner Essenti
 - [[labs/03-redes/README|Lab 3: redes VPC y security groups]]
 - [[labs/04-almacenamiento/README|Lab 4: almacenamiento avanzado con S3]]
 - [[labs/05-bases-de-datos/README|Lab 5: bases de datos DynamoDB y RDS]]
+- [[labs/06-analitica/README|Lab 6: analítica S3, Glue y Athena]]
 
 > [!tip] Cómo estudiar
 > Una sesión = un lab: lee el módulo en Skill Builder, completa el lab, envía la evidencia al tutor y corrige antes de avanzar.

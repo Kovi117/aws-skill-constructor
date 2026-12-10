@@ -24,6 +24,7 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 > - Labs 2 (cómputo EC2/Lambda) y 3 (VPC) escritos, probados de punta a punta contra el emulador oficial (6/6 PASS cada verificador) y con diagramas validados: `artifact/diagrams/computo-ec2-vs-lambda.html` y `artifact/diagrams/vpc-nimbus.html`.
 > - Lab 4 (S3 avanzado) escrito y probado (8/8 PASS): versionado, lifecycle, cifrado, política acotada, public access block y sitio estático; diagrama `artifact/diagrams/s3-reportes.html` validado.
 > - Lab 5 (DynamoDB + RDS) escrito y probado (5/5 PASS): tabla con GSI, ítems, consulta por índice, backup y ciclo de vida de una instancia RDS; diagrama `artifact/diagrams/bases-de-datos.html` validado.
+> - Lab 6 (S3 + Glue + Athena) escrito y probado (5/5 PASS): data lake, tabla en el catálogo y consulta SQL agregada; diagrama `artifact/diagrams/analitica-data-lake.html` validado.
 
 ## Principios
 

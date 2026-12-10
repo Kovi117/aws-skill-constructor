@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "76447a92-3ebc-4a04-be82-3f1cf569e9e5",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\dataflow-analitica-data-lake-20261209-213804\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\analitica-data-lake.html",
+  "specification": {
+    "sha256": "cc8076458dee02363ef46d3598f9b4508882b00fdeabc6882f2fc7864906d509",
+    "bytes": 3157
+  },
+  "artifact": {
+    "sha256": "b02c5c60ce761cd7fb2549cbf60bdc8131a46c1630c44fa03edf397afd3de115",
+    "bytes": 938627
+  }
+}

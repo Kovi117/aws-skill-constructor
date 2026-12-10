@@ -69,6 +69,7 @@ AWS Skill constructor\
 | [Lab 3](labs/03-redes/README.md) | Redes: VPC, subredes y security groups | 5 |
 | [Lab 4](labs/04-almacenamiento/README.md) | S3 avanzado: versionado, lifecycle, cifrado y política | 6 |
 | [Lab 5](labs/05-bases-de-datos/README.md) | Bases de datos: DynamoDB y RDS | 7 |
+| [Lab 6](labs/06-analitica/README.md) | Analítica: S3 + Glue + Athena | 8 |
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 
