@@ -70,6 +70,7 @@ AWS Skill constructor\
 | [Lab 4](labs/04-almacenamiento/README.md) | S3 avanzado: versionado, lifecycle, cifrado y política | 6 |
 | [Lab 5](labs/05-bases-de-datos/README.md) | Bases de datos: DynamoDB y RDS | 7 |
 | [Lab 6](labs/06-analitica/README.md) | Analítica: S3 + Glue + Athena | 8 |
+| [Lab 7](labs/07-seguridad/README.md) | Seguridad: IAM fino, KMS y CloudTrail | 9 |
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 

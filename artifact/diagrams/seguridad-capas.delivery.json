@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "32d2b5f5-5e22-40a4-b212-7fc756ac8144",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-seguridad-capas-20261209-220136\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\seguridad-capas.html",
+  "specification": {
+    "sha256": "46a093272cbfe156c3748d97893d3adf7a982271fbaa70c6c73e91929d7d2b63",
+    "bytes": 2294
+  },
+  "artifact": {
+    "sha256": "36474e5e3a85150f155fd2abb389193554db89600b72155d79367b6c9875a302",
+    "bytes": 940886
+  }
+}
