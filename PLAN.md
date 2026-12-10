@@ -5,7 +5,10 @@ tags:
 ---
 # Plan: ruta práctica de AWS Cloud Practitioner Essentials
 
-Estado: aprobado el 2026-12-08. Fases 0 y 1 en ejecución.
+Estado: aprobado el 2026-12-08. Fases 0 a 4 completadas; fase 5 parcial (pendiente la revisión visual de los diagramas).
+
+> [!info] Seguimiento
+> Avance y pendientes en `AGENTS.md`. Entorno y problemas comunes en `docs/runbook-entorno.md`.
 
 ## Objetivo
 

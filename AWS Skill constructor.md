@@ -15,8 +15,12 @@ Mapa de contenido del proyecto: ruta práctica de AWS Cloud Practitioner Essenti
 - [[PLAN|Plan completo]]
 - [[AGENTS|Estado y principios]]
 - [[SECURITY_BASELINE|Línea base de seguridad]]
+- [[docs/runbook-entorno|Runbook del entorno]]
+- [[docs/instalacion|Guía de instalación]]
 - [[AWS Skill constructor/README|README del repositorio]]
 - [[tutor/README|Tutor AWS (Ollama)]]
+
+Cuaderno interactivo: `artifact/index.html` (abrir en el navegador).
 
 ## Laboratorios
 

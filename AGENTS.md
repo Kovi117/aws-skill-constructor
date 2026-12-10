@@ -42,11 +42,10 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 
 ## Pendientes
 
-- Construir y validar el entorno de emuladores (fase 1).
-- Escribir los labs en tandas de 2 o 3 con revisión del usuario.
-- Crear el Modelfile del tutor y probarlo con Ollama.
-- Generar el artefacto HTML y las notas de Obsidian.
-- Examen final, calificación y memoria del proyecto en mempalace.
+- Revisión visual de los diagramas HTML: solo existe la comprobación automática de navegador.
+- Endurecer el capstone: DLQ para la cola, cifrado explícito y alarmas de errores.
+- Probar el tutor `aws-tutor` en una sesión de estudio real y ajustar el Modelfile si flaquea.
+- Ampliar el artefacto cuando el curso lo pida (por ejemplo, exportar notas de cada lab).
 
 ---
 

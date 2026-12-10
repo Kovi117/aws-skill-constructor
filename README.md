@@ -7,7 +7,7 @@ tags:
 
 Laboratorio práctico del curso **AWS Cloud Practitioner Essentials** (AWS Skill Builder, 13 módulos), con tutor local de AWS, emuladores de AWS en tu máquina y evaluación objetiva por rúbrica.
 
-Versión inicial (v0.1): entorno de emuladores funcionando, tutor en Ollama y labs 0 y 1.
+Estado (2026-12-09): ruta completa con 10 labs, examen medio, capstone, artefacto interactivo en `artifact/index.html` y tutor con calificación final integrada.
 
 ## Requisitos
 
@@ -27,10 +27,12 @@ AWS Skill constructor\
   labs\         00-setup\, 01-fundaciones\, ...
   scripts\      arranque de emuladores, entornos y verificadores
   artifact\     cuaderno interactivo (index.html) y diagramas HTML
-  docs\         runbooks
+  docs\         runbook del entorno y guía de instalación
 ```
 
 ## Uso rápido
+
+Instalación desde cero: `docs/instalacion.md` o el script `.\scripts\setup-entorno.ps1` (idempotente).
 
 1. Arranca los emuladores:
 
@@ -102,6 +104,7 @@ Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, r�
 - `PLAN.md`: diseño completo, ruta de labs y criterios de evaluación.
 - `AGENTS.md`: estado, principios y pendientes.
 - `SECURITY_BASELINE.md`: línea base de seguridad de las piezas usadas.
+- `docs/runbook-entorno.md`: arranque, parada, problemas comunes y limpieza del entorno local.
 
 ---
 
