@@ -1,4 +1,4 @@
-# Arranca los emuladores locales (AWS Emulator oficial y Floci) si no están corriendo.
+# Arranca los emuladores locales (AWS Emulator oficial y Floci) si no estan corriendo.
 # Uso: .\scripts\start-emuladores.ps1
 $ErrorActionPreference = "Stop"
 

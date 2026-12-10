@@ -20,6 +20,8 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 > - Mempalace disponible y operativo; la skill `security-baseline-check` está disponible y se aplicó a las imágenes.
 > - Tutor `aws-tutor` creado en Ollama desde `tutor/Modelfile` (qwen3.5:4b, contexto 16k) y probado con el prompt "iniciar".
 > - Todas las imágenes en uso salen del registry local `127.0.0.1:5000` (excepción: `registry:2`, que es el propio registry). El MCP de mempalace apunta a la imagen local en `opencode.jsonc`.
+> - Primer diagrama del curso generado con `archify` (workflow de la ruta de aprendizaje): `artifact/diagrams/ruta-de-aprendizaje.html`, validado en navegador. Fuente en `.archify/` (local, ignorado por git).
+> - Labs 2 (cómputo EC2/Lambda) y 3 (VPC) escritos, probados de punta a punta contra el emulador oficial (6/6 PASS cada verificador) y con diagramas validados: `artifact/diagrams/computo-ec2-vs-lambda.html` y `artifact/diagrams/vpc-nimbus.html`.
 
 ## Principios
 

@@ -57,6 +57,15 @@ Fecha de las auditorías: 2026-12-08. Máquina: Windows 11, Docker 29.10.1.
 
 Credenciales dummy: el emulador oficial las genera en `~\.aws\emulator\9297\emulator_credentials` (fuera del repo); Floci usa `test`/`test`.
 
+## archify (skill de agente, 3.3.5)
+
+- Fuente / Alcance: https://github.com/tt-a1i/archify (Apache-2.0; sitio oficial archify.si). Instalada a nivel global en `~/.config/opencode/skills/archify` copiando el árbol revisado (671 archivos, 23.9 MB) en lugar de ejecutar el instalador `npx`; el doctor de la skill queda en verde.
+- Hooks registrados: ninguno de instalación (es una skill de archivos que el agente invoca).
+- Ejecución de procesos: `child_process` para git, compilador de TypeScript, navegador headless y servidor de vista previa, parte de sus funciones declaradas (generar y validar diagramas).
+- Llamadas de red: chequeo de actualizaciones contra `https://archify.si/skill-updates/archify/stable.json` (timeout 1 s, respuesta acotada, sin datos del usuario; desactivable con `ARCHIFY_UPDATE_CHECK_DISABLED=1`). En el módulo de análisis de código, la API de GitHub solo si existe `GH_TOKEN`/`GITHUB_TOKEN`. Sin telemetría propia detectada en el grep.
+- Veredicto: aprobado con reservas.
+- Reservas: no es una auditoría línea por línea de 671 archivos; incluye bundles de terceros (three.js, compilador de TypeScript); corre con los permisos del usuario. Repetir la revisión al actualizar de versión y no usarla con contenido no confiable.
+
 ---
 
 > Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[AGENTS]]

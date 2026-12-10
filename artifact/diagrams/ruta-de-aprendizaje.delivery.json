@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6d82bfe6-0baf-47ef-b093-78aabe6fec06",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\workflow-ruta-aprendizaje-20261209-203312\\candidate.json",
+  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\ruta-de-aprendizaje.html",
+  "specification": {
+    "sha256": "fd3310d97f95c650f44e36836048fa3374ee09a5d8a4cb9aa4562ac10a485dd9",
+    "bytes": 4115
+  },
+  "artifact": {
+    "sha256": "04df7ccac62e9024e8a1f3cdcc7cf3f83ef4e0781939616f7b3308658112e3f1",
+    "bytes": 945271
+  }
+}

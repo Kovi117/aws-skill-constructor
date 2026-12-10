@@ -9,4 +9,4 @@ foreach ($name in @("aws-emulator", "floci")) {
         Write-Host "No estaba corriendo: $name"
     }
 }
-Write-Host "Listo. Los contenedores son efímeros: desaparecen al detenerse."
+Write-Host "Listo. Los contenedores son efimeros: desaparecen al detenerse."
