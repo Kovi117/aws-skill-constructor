@@ -71,6 +71,7 @@ AWS Skill constructor\
 | [Lab 5](labs/05-bases-de-datos/README.md) | Bases de datos: DynamoDB y RDS | 7 |
 | [Lab 6](labs/06-analitica/README.md) | Analítica: S3 + Glue + Athena | 8 |
 | [Lab 7](labs/07-seguridad/README.md) | Seguridad: IAM fino, KMS y CloudTrail | 9 |
+| [Lab 8](labs/08-operacion/README.md) | Monitoreo: CloudWatch, SNS y SQS | 10 |
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 
