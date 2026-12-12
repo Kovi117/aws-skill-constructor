@@ -42,9 +42,11 @@ Check "Dos items en la tabla" {
     if ([int]$count -lt 2) { throw "Solo hay $count item(s)" }
 }
 Check "Backup de la tabla disponible" {
-    $backups = & $aws dynamodb list-backups --query "BackupSummaries[?TableName=='nimbus-metrics'].BackupName" --output text
+    $arn = & $aws dynamodb list-backups --query "BackupSummaries[?TableName=='nimbus-metrics' && BackupStatus=='AVAILABLE'].BackupArn | [0]" --output text
     if ($LASTEXITCODE -ne 0) { throw "No se pudieron listar los backups" }
-    if (-not ($backups -join " ").Trim()) { throw "No hay ningun backup de nimbus-metrics" }
+    if (-not $arn -or $arn -eq "None") { throw "No hay ningun backup AVAILABLE de nimbus-metrics" }
+    $status = & $aws dynamodb describe-backup --backup-arn $arn --query "BackupDescription.BackupDetails.BackupStatus" --output text
+    if ($status -ne "AVAILABLE") { throw "Estado del backup: $status" }
 }
 Check "Instancia RDS nimbus-db disponible" {
     $status = & $aws rds describe-db-instances --db-instance-identifier nimbus-db --query "DBInstances[].DBInstanceStatus" --output text

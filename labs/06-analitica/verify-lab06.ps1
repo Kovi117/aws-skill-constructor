@@ -50,8 +50,15 @@ Check "Consulta Athena exitosa con el agregado correcto" {
         Start-Sleep -Seconds 1
     }
     if ($state -ne "SUCCEEDED") { throw "La consulta termino en estado: $state" }
-    $rows = (& $aws athena get-query-results --query-execution-id $q --query "ResultSet.Rows[].Data[].VarCharValue" --output text) -join " "
-    if ($rows -notmatch "acme" -or $rows -notmatch "170") { throw "El resultado no contiene el agregado esperado: $rows" }
+    $data = (& $aws athena get-query-results --query-execution-id $q --output json | ConvertFrom-Json).ResultSet.Rows
+    $pares = @()
+    foreach ($fila in $data) {
+        $vals = @($fila.Data.VarCharValue)
+        if ($vals.Count -ge 2 -and $vals[0] -ne "cliente") { $pares += "$($vals[0])=$($vals[1])" }
+    }
+    $esperado = @("acme=170", "globex=80")
+    foreach ($e in $esperado) { if ($pares -notcontains $e) { throw "Falta $e en el resultado: $($pares -join ', ')" } }
+    if (@($pares).Count -ne $esperado.Count) { throw "Resultado con filas de mas: $($pares -join ', ')" }
 }
 
 Write-Host ""

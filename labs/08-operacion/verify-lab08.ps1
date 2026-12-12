@@ -48,15 +48,22 @@ Check "Politica de la cola autoriza a SNS del topic" {
 Check "Metrica Latencia con datos" {
     $start = (Get-Date).AddMinutes(-15).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     $end = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-    $points = & $aws cloudwatch get-metric-statistics --namespace Nimbus/Lab --metric-name Latencia --start-time $start --end-time $end --period 60 --statistics Average --query "Datapoints" --output json
+    $avg = & $aws cloudwatch get-metric-statistics --namespace Nimbus/Lab --metric-name Latencia --start-time $start --end-time $end --period 60 --statistics Average --query "Datapoints[].Average" --output text
     if ($LASTEXITCODE -ne 0) { throw "No se pudo consultar la metrica" }
-    if (($points | ConvertFrom-Json).Count -lt 1) { throw "La metrica Latencia no tiene datapoints" }
+    if (-not (($avg -join " ") -match "120")) { throw "No hay datapoint con Average 120 (encontrado: $($avg -join ', '))" }
 }
 Check "Alarma latencia-alta en ALARM con accion SNS" {
-    $alarm = (& $aws cloudwatch describe-alarms --alarm-names latencia-alta --output json | ConvertFrom-Json).MetricAlarms | Select-Object -First 1
-    if ($LASTEXITCODE -ne 0 -or -not $alarm) { throw "La alarma no existe" }
+    $alarm = $null
+    for ($i = 0; $i -lt 10; $i++) {
+        $alarm = (& $aws cloudwatch describe-alarms --alarm-names latencia-alta --output json | ConvertFrom-Json).MetricAlarms | Select-Object -First 1
+        if ($LASTEXITCODE -ne 0 -or -not $alarm) { throw "La alarma no existe" }
+        if ($alarm.StateValue -eq "ALARM") { break }
+        Start-Sleep -Seconds 2
+    }
     if ($alarm.StateValue -ne "ALARM") { throw "Estado actual: $($alarm.StateValue) (se espera ALARM con Latencia > 100)" }
     if (-not ($alarm.AlarmActions -match "nimbus-alertas")) { throw "La alarma no tiene accion SNS a nimbus-alertas" }
+    if ($alarm.Threshold -ne 100) { throw "Umbral de la alarma: $($alarm.Threshold) (se espera 100)" }
+    if ($alarm.ComparisonOperator -ne "GreaterThanThreshold") { throw "Comparacion: $($alarm.ComparisonOperator)" }
 }
 Check "Log group /nimbus/app con el evento" {
     $messages = & $aws logs get-log-events --log-group-name /nimbus/app --log-stream-name sesion-1 --query "events[].message" --output text
@@ -66,6 +73,7 @@ Check "Log group /nimbus/app con el evento" {
     if ($retention -ne "7") { throw "Retencion de logs: $retention (se espera 7 dias)" }
 }
 
+Write-Host "[LIMITE] SNS no entrega a SQS en el emulador: la entrega del fanout no se prueba."
 Write-Host ""
 Write-Host "Resultado: $script:ok PASS, $script:fail FAIL"
 exit $script:fail

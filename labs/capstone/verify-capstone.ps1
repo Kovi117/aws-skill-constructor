@@ -43,10 +43,13 @@ Check "Funcion nimbus-procesador con endpoint del emulador" {
     if (-not $envs.AWS_ENDPOINT_URL) { throw "Falta AWS_ENDPOINT_URL en la configuracion" }
     if (-not $envs.TOPIC_ARN) { throw "Falta TOPIC_ARN en la configuracion" }
 }
-Check "Event source mapping habilitado" {
-    $state = & $aws lambda list-event-source-mappings --function-name nimbus-procesador --query "EventSourceMappings[0].State" --output text
-    if ($LASTEXITCODE -ne 0) { throw "No se pudieron listar los mappings" }
-    if ($state -ne "Enabled") { throw "Estado del mapping: $state" }
+Check "Event source mapping habilitado hacia la cola" {
+    $mapping = (& $aws lambda list-event-source-mappings --function-name nimbus-procesador --output json | ConvertFrom-Json).EventSourceMappings | Select-Object -First 1
+    if ($LASTEXITCODE -ne 0 -or -not $mapping) { throw "No se pudieron listar los mappings" }
+    if ($mapping.State -ne "Enabled") { throw "Estado del mapping: $($mapping.State)" }
+    $queue = & $aws sqs get-queue-url --queue-name nimbus-pedidos-cola --query QueueUrl --output text
+    $qarn = & $aws sqs get-queue-attributes --queue-url $queue --attribute-names QueueArn --query "Attributes.QueueArn" --output text
+    if ($mapping.EventSourceArn -ne $qarn) { throw "El mapping apunta a $($mapping.EventSourceArn), no a nimbus-pedidos-cola" }
 }
 function Test-Pedido([string]$id, [string]$total) {
     for ($i = 0; $i -lt 15; $i++) {
@@ -64,6 +67,7 @@ function Test-Pedido([string]$id, [string]$total) {
 Check "Pedido P-1 procesado con total 120" { Test-Pedido "P-1" "120" }
 Check "Pedido P-2 procesado con total 80" { Test-Pedido "P-2" "80" }
 
+Write-Host "[LIMITE] El evento SNS no es observable en el emulador: su entrega no se prueba."
 Write-Host ""
 Write-Host "Resultado: $script:ok PASS, $script:fail FAIL"
 exit $script:fail

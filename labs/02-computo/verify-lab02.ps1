@@ -26,15 +26,19 @@ function Check([string]$name, [scriptblock]$block) {
     }
 }
 
-Check "Instancia EC2 en ejecucion" {
-    $states = & $aws ec2 describe-instances --query "Reservations[].Instances[].State.Name" --output text
+Check "Instancia en ejecucion con tag Project=Nimbus" {
+    $instances = (& $aws ec2 describe-instances --output json | ConvertFrom-Json).Reservations.Instances
     if ($LASTEXITCODE -ne 0) { throw "No se pudo describir instancias" }
-    if (($states -join " ") -notmatch "running") { throw "No hay ninguna instancia en estado running" }
+    $nimbus = $instances | Where-Object { $_.State.Name -eq "running" -and ($_.Tags | Where-Object { $_.Key -eq "Project" -and $_.Value -eq "Nimbus" }) }
+    if (-not $nimbus) { throw "No hay instancia running con tag Project=Nimbus" }
 }
-Check "Instancia etiquetada Project=Nimbus" {
-    $tags = & $aws ec2 describe-instances --query "Reservations[].Instances[].Tags[?Key=='Project'].Value[]" --output text
-    if ($LASTEXITCODE -ne 0) { throw "No se pudieron leer los tags" }
-    if (($tags -join " ") -notmatch "Nimbus") { throw "Falta el tag Project=Nimbus" }
+Check "Instancia Nimbus asociada a nimbus-web-sg" {
+    $instances = (& $aws ec2 describe-instances --output json | ConvertFrom-Json).Reservations.Instances
+    $nimbus = $instances | Where-Object { $_.State.Name -eq "running" -and ($_.Tags | Where-Object { $_.Key -eq "Project" -and $_.Value -eq "Nimbus" }) }
+    if (-not $nimbus) { throw "No hay instancia running con tag Project=Nimbus" }
+    $sgId = ((& $aws ec2 describe-security-groups --group-names nimbus-web-sg --output json | ConvertFrom-Json).SecurityGroups | Select-Object -First 1).GroupId
+    if (-not $sgId) { throw "No existe nimbus-web-sg" }
+    if (-not ($nimbus.SecurityGroups.GroupId -contains $sgId)) { throw "La instancia Nimbus no usa nimbus-web-sg" }
 }
 Check "Security group nimbus-web-sg existe" { & $aws ec2 describe-security-groups --group-names nimbus-web-sg }
 Check "Puerto 80 abierto en el security group" {

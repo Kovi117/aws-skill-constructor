@@ -94,7 +94,11 @@ aws rds describe-db-instances --db-instance-identifier nimbus-db --query "DBInst
 ```powershell
 aws dynamodb delete-table --table-name nimbus-metrics
 aws rds delete-db-instance --db-instance-identifier nimbus-db --skip-final-snapshot
+$backupArn = aws dynamodb list-backups --query "BackupSummaries[?TableName=='nimbus-metrics'].BackupArn | [0]" --output text
+aws dynamodb delete-backup --backup-arn $backupArn
 ```
+
+El backup sobrevive al borrado de la tabla: hay que eliminarlo aparte.
 
 ## Entregable
 

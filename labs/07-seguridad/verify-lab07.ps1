@@ -32,11 +32,18 @@ Check "Usuaria nimbus-auditor con politica acotada" {
     $list = ($policies -join " ").Trim()
     if ($list -notmatch "nimbus-auditor-listar") { throw "Falta la politica nimbus-auditor-listar (tiene: $list)" }
     if ($list -match "AdministratorAccess") { throw "Tiene AdministratorAccess: sobra privilegio" }
+    $arn = & $aws iam list-attached-user-policies --user-name nimbus-auditor --query "AttachedPolicies[?PolicyName=='nimbus-auditor-listar'].PolicyArn | [0]" --output text
+    $doc = & $aws iam get-policy-version --policy-arn $arn --version-id v1 --query "PolicyVersion.Document" --output json | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo leer el documento de la politica" }
+    $actions = @($doc.Statement | ForEach-Object { $_.Action }) | ForEach-Object { $_ }
+    foreach ($a in $actions) { if ($a -ne "s3:ListAllMyBuckets") { throw "Accion no prevista en el lab: $a" } }
 }
 Check "Clave KMS con alias nimbus-lab habilitada" {
     $meta = (& $aws kms describe-key --key-id alias/nimbus-lab --output json | ConvertFrom-Json).KeyMetadata
     if ($LASTEXITCODE -ne 0) { throw "No existe el alias alias/nimbus-lab" }
     if ($meta.KeyState -ne "Enabled") { throw "Estado de la clave: $($meta.KeyState)" }
+    $rot = & $aws kms get-key-rotation-status --key-id $meta.KeyId --query KeyRotationEnabled --output text
+    if ($rot -ne "true") { throw "La rotacion de la clave no esta activa" }
 }
 Check "Cifrado y descifrado de ida y vuelta" {
     $blob = & $aws kms encrypt --key-id alias/nimbus-lab --plaintext "prueba verificador" --cli-binary-format raw-in-base64-out --query CiphertextBlob --output text
@@ -53,6 +60,13 @@ Check "CloudTrail registrando eventos" {
     if ($logging -ne "true") { throw "El logging no esta activo ($logging)" }
     $events = & $aws cloudtrail lookup-events --max-results 5 --query "Events[].EventName" --output text
     if (-not ($events -join " ").Trim()) { throw "No hay eventos registrados" }
+    $files = ""
+    for ($i = 0; $i -lt 5; $i++) {
+        $files = & $aws s3 ls "s3://nimbus-trail-lab07/AWSLogs/" --recursive
+        if (($files -join " ").Trim()) { break }
+        Start-Sleep -Seconds 2
+    }
+    if (-not (($files -join " ").Trim())) { throw "CloudTrail no entrego archivos de log al bucket" }
 }
 
 Write-Host ""

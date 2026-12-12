@@ -39,10 +39,17 @@ Check "Analista pertenece al grupo" {
     if ($groups -notmatch "nimbus-readers") { throw "nimbus-analyst no esta en nimbus-readers" }
 }
 Check "Politica nimbus-s3-read existe" { & $aws iam get-policy --policy-arn $policyArn }
-Check "Politica adjunta al grupo" {
+Check "Politica adjunta al grupo con alcance limitado" {
     $attached = & $aws iam list-attached-group-policies --group-name nimbus-readers --query "AttachedPolicies[].PolicyName" --output text
     if ($LASTEXITCODE -ne 0) { throw "No se pudo listar las politicas del grupo" }
     if ($attached -notmatch "nimbus-s3-read") { throw "nimbus-s3-read no esta adjunta al grupo" }
+    $doc = & $aws iam get-policy-version --policy-arn $policyArn --version-id v1 --query "PolicyVersion.Document" --output json | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo leer el documento de la politica" }
+    $actions = @($doc.Statement | ForEach-Object { $_.Action }) | ForEach-Object { $_ }
+    foreach ($a in $actions) { if ($a -notin @("s3:GetObject", "s3:ListBucket")) { throw "Accion no permitida en el lab: $a" } }
+    $resources = @($doc.Statement | ForEach-Object { $_.Resource }) | ForEach-Object { $_ }
+    if ($resources -contains "*") { throw "Resource '*' es demasiado amplio" }
+    if (-not ($resources -match "nimbus-shared-lab01")) { throw "La politica no esta acotada al bucket del lab" }
 }
 Check "Rol nimbus-app-role confia en Lambda" {
     $trust = (& $aws iam get-role --role-name nimbus-app-role --query Role.AssumeRolePolicyDocument --output json) -join "`n"

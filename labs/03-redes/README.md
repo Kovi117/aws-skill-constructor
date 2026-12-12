@@ -57,9 +57,11 @@ El IGW existe pero nadie lo usa todavía: falta la tabla de rutas.
 $rt = aws ec2 create-route-table --vpc-id $vpc --query RouteTable.RouteTableId --output text
 aws ec2 create-route --route-table-id $rt --destination-cidr-block 0.0.0.0/0 --gateway-id $igw
 $assoc = aws ec2 associate-route-table --route-table-id $rt --subnet-id $pub --query AssociationId --output text
+$rtPriv = aws ec2 create-route-table --vpc-id $vpc --query RouteTable.RouteTableId --output text
+$assocPriv = aws ec2 associate-route-table --route-table-id $rtPriv --subnet-id $priv --query AssociationId --output text
 ```
 
-Asociaste la tabla solo a la subred pública. La privada queda sin salida a internet: eso es lo que la hace privada.
+Asociaste la tabla pública solo a la subred pública. La subred privada tiene su propia tabla, sin ruta `0.0.0.0/0`: eso demuestra que es privada y no depende de la tabla principal de la VPC.
 
 ### 5. Firewall de la base de datos
 
@@ -91,8 +93,10 @@ aws ec2 describe-route-tables --route-table-ids $rt --query "RouteTables[].Route
 
 ```powershell
 aws ec2 disassociate-route-table --association-id $assoc
+aws ec2 disassociate-route-table --association-id $assocPriv
 aws ec2 delete-route --route-table-id $rt --destination-cidr-block 0.0.0.0/0
 aws ec2 delete-route-table --route-table-id $rt
+aws ec2 delete-route-table --route-table-id $rtPriv
 aws ec2 detach-internet-gateway --internet-gateway-id $igw --vpc-id $vpc
 aws ec2 delete-internet-gateway --internet-gateway-id $igw
 aws ec2 delete-security-group --group-id $sg

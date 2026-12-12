@@ -42,10 +42,17 @@ Check "Subred publica 10.0.1.0/24 en la VPC" {
     if ($LASTEXITCODE -ne 0) { throw "No se pudieron describir las subredes" }
     if (-not ($subnets | Where-Object { $_.VpcId -eq $vpc -and $_.CidrBlock -eq "10.0.1.0/24" })) { throw "Falta la subred 10.0.1.0/24" }
 }
-Check "Subred privada 10.0.2.0/24 en la VPC" {
+Check "Subred privada sin ruta a internet" {
     $subnets = (& $aws ec2 describe-subnets --output json | ConvertFrom-Json).Subnets
     if ($LASTEXITCODE -ne 0) { throw "No se pudieron describir las subredes" }
-    if (-not ($subnets | Where-Object { $_.VpcId -eq $vpc -and $_.CidrBlock -eq "10.0.2.0/24" })) { throw "Falta la subred 10.0.2.0/24" }
+    $priv = $subnets | Where-Object { $_.VpcId -eq $vpc -and $_.CidrBlock -eq "10.0.2.0/24" } | Select-Object -First 1
+    if (-not $priv) { throw "Falta la subred 10.0.2.0/24" }
+    $rts = (& $aws ec2 describe-route-tables --output json | ConvertFrom-Json).RouteTables | Where-Object { $_.VpcId -eq $vpc }
+    $asociadas = $rts | Where-Object { $_.Associations.SubnetId -contains $priv.SubnetId }
+    if (-not $asociadas) { throw "La subred privada no tiene una tabla de rutas propia asociada" }
+    foreach ($t in $asociadas) {
+        if ($t.Routes | Where-Object { $_.DestinationCidrBlock -eq "0.0.0.0/0" }) { throw "La tabla de la subred privada tiene ruta de salida 0.0.0.0/0" }
+    }
 }
 Check "Internet Gateway adjunto a la VPC" {
     $igws = (& $aws ec2 describe-internet-gateways --output json | ConvertFrom-Json).InternetGateways

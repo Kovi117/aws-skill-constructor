@@ -28,18 +28,30 @@ $scripts = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) "sc
 
 . (Join-Path $scripts "use-aws-emulator.ps1")
 Check "AWS Emulator: STS responde" { & $aws sts get-caller-identity }
-Check "AWS Emulator: S3 operativo" {
+Check "AWS Emulator: S3 operativo (crear, listar, borrar)" {
     & $aws s3 mb s3://nimbus-lab00-check
-    & $aws s3 ls
-    & $aws s3 rb s3://nimbus-lab00-check
+    if ($LASTEXITCODE -ne 0) { throw "Fallo al crear el bucket" }
+    try {
+        & $aws s3 ls
+        if ($LASTEXITCODE -ne 0) { throw "Fallo al listar los buckets" }
+    } finally {
+        & $aws s3 rb s3://nimbus-lab00-check --force | Out-Null
+    }
+    if ($LASTEXITCODE -ne 0) { throw "Fallo al borrar el bucket" }
 }
 
 . (Join-Path $scripts "use-floci.ps1")
 Check "Floci: STS responde" { & $aws sts get-caller-identity }
-Check "Floci: S3 operativo" {
+Check "Floci: S3 operativo (crear, listar, borrar)" {
     & $aws s3 mb s3://nimbus-lab00-check-floci
-    & $aws s3 ls
-    & $aws s3 rb s3://nimbus-lab00-check-floci
+    if ($LASTEXITCODE -ne 0) { throw "Fallo al crear el bucket" }
+    try {
+        & $aws s3 ls
+        if ($LASTEXITCODE -ne 0) { throw "Fallo al listar los buckets" }
+    } finally {
+        & $aws s3 rb s3://nimbus-lab00-check-floci --force | Out-Null
+    }
+    if ($LASTEXITCODE -ne 0) { throw "Fallo al borrar el bucket" }
 }
 
 Write-Host ""
