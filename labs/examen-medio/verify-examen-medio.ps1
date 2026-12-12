@@ -43,10 +43,14 @@ Check "Security group nimbus-staging-sg con 443 desde 10.0.0.0/16" {
     if (-not $perm) { throw "No hay regla para el puerto 443" }
     if (-not (@($perm.IpRanges.CidrIp) -contains "10.0.0.0/16")) { throw "443 no esta restringido a 10.0.0.0/16" }
 }
-Check "Instancia EC2 con tag Entorno=staging" {
-    $tags = & $aws ec2 describe-instances --query "Reservations[].Instances[].Tags[?Key=='Entorno'].Value[]" --output text
+Check "Instancia EC2 con tag Entorno=staging y el SG del examen" {
+    $instances = (& $aws ec2 describe-instances --output json | ConvertFrom-Json).Reservations.Instances
     if ($LASTEXITCODE -ne 0) { throw "No se pudieron leer las instancias" }
-    if (($tags -join " ") -notmatch "staging") { throw "Falta el tag Entorno=staging" }
+    $staging = $instances | Where-Object { $_.Tags | Where-Object { $_.Key -eq "Entorno" -and $_.Value -eq "staging" } }
+    if (-not $staging) { throw "No hay instancia con tag Entorno=staging" }
+    $sgId = ((& $aws ec2 describe-security-groups --group-names nimbus-staging-sg --output json | ConvertFrom-Json).SecurityGroups | Select-Object -First 1).GroupId
+    if (-not $sgId) { throw "No existe el security group nimbus-staging-sg" }
+    if (-not ($staging.SecurityGroups.GroupId -contains $sgId)) { throw "La instancia staging no esta asociada a nimbus-staging-sg" }
 }
 
 Write-Host ""

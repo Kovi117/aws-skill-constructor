@@ -124,9 +124,9 @@ aws s3 mb s3://$bucket
 aws s3api put-bucket-versioning --bucket $bucket --versioning-configuration Status=Enabled
 aws dynamodb create-table --table-name nimbus-staging-pedidos --attribute-definitions AttributeName=pk,AttributeType=S AttributeName=sk,AttributeType=S --key-schema AttributeName=pk,KeyType=HASH AttributeName=sk,KeyType=RANGE --billing-mode PAY_PER_REQUEST
 aws dynamodb wait table-exists --table-name nimbus-staging-pedidos
-aws ec2 create-security-group --group-name nimbus-staging-sg --description "Examen medio"
-aws ec2 authorize-security-group-ingress --group-name nimbus-staging-sg --protocol tcp --port 443 --cidr 10.0.0.0/16
-aws ec2 run-instances --image-id ami-0123456789abcdef0 --instance-type t3.micro --tag-specifications "ResourceType=instance,Tags=[{Key=Entorno,Value=staging}]" --query "Instances[].InstanceId" --output text
+$sgId = aws ec2 create-security-group --group-name nimbus-staging-sg --description "Examen medio" --query GroupId --output text
+aws ec2 authorize-security-group-ingress --group-id $sgId --protocol tcp --port 443 --cidr 10.0.0.0/16
+aws ec2 run-instances --image-id ami-0123456789abcdef0 --instance-type t3.micro --security-group-ids $sgId --tag-specifications "ResourceType=instance,Tags=[{Key=Entorno,Value=staging}]" --query "Instances[].InstanceId" --output text
 ```
 
 Después:
@@ -153,7 +153,7 @@ Pega al tutor tus 10 respuestas y la salida del verificador.
 aws s3 rb s3://nimbus-staging-examen --force
 aws dynamodb delete-table --table-name nimbus-staging-pedidos
 aws ec2 terminate-instances --instance-ids <id>
-aws ec2 delete-security-group --group-name nimbus-staging-sg
+aws ec2 delete-security-group --group-id $sgId
 ```
 
 ---
