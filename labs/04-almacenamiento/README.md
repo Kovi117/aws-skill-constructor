@@ -59,11 +59,14 @@ Hay dos versiones del mismo objeto: el versionado te permitiría recuperar la v1
 ### 4. Ciclo de vida
 
 ```powershell
-$lifecycle = '{"Rules":[{"ID":"expirar-reportes","Status":"Enabled","Filter":{"Prefix":"reportes/"},"Expiration":{"Days":30}}]}'
+$lifecycle = '{"Rules":[{"ID":"expirar-reportes","Status":"Enabled","Filter":{"Prefix":"reportes/"},"Expiration":{"Days":30},"NoncurrentVersionExpiration":{"NoncurrentDays":7}}]}'
 $lifecycle | Set-Content -Encoding ascii "$env:TEMP\lifecycle.json"
 aws s3api put-bucket-lifecycle-configuration --bucket $bucket --lifecycle-configuration "file://$($env:TEMP -replace '\\','/')/lifecycle.json"
 aws s3api get-bucket-lifecycle-configuration --bucket $bucket
 ```
+
+> [!warning] Versionado y ciclo de vida
+> En un bucket versionado, `Expiration` expira la versión actual y deja un delete marker: las versiones anteriores siguen ocupando espacio. `NoncurrentVersionExpiration` las elimina a los 7 días. Borrar es una decisión de retención, no un ajuste inocuo.
 
 ### 5. Cifrado por defecto
 
@@ -79,13 +82,13 @@ aws s3api get-bucket-encryption --bucket $bucket
 ```powershell
 aws s3api put-public-access-block --bucket $bucket --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false
 aws s3api get-public-access-block --bucket $bucket
-$policy = '{"Version":"2012-10-17","Statement":[{"Sid":"LecturaPublicaReportes","Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::' + $bucket + '/reportes/*"}]}'
+$policy = '{"Version":"2012-10-17","Statement":[{"Sid":"LecturaPublicaAcotada","Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":["arn:aws:s3:::' + $bucket + '/reportes/*","arn:aws:s3:::' + $bucket + '/index.html","arn:aws:s3:::' + $bucket + '/error.html"]}]}'
 $policy | Set-Content -Encoding ascii "$env:TEMP\policy.json"
 aws s3api put-bucket-policy --bucket $bucket --policy "file://$($env:TEMP -replace '\\','/')/policy.json"
 aws s3api get-bucket-policy --bucket $bucket --query Policy --output text
 ```
 
-Se abre solo la política pública (`BlockPublicPolicy=false`) y la política permite únicamente leer `reportes/*`, nada más.
+Se abre solo la política pública (`BlockPublicPolicy=false`) y la política permite únicamente leer `reportes/*` y los dos objetos del sitio (`index.html`, `error.html`), nada más. Sin esos dos objetos en la política, el sitio del paso 7 daría acceso denegado en AWS real.
 
 ### 7. Página de estado como sitio estático
 
@@ -132,9 +135,9 @@ Pega al tutor:
 ## Criterios de aceptación
 
 - Versionado activo con al menos dos versiones del reporte.
-- Regla de ciclo de vida de 30 días sobre `reportes/`.
+- Regla de ciclo de vida: expiración de 30 días sobre `reportes/` y de versiones no actuales a los 7 días.
 - Cifrado por defecto AES256.
-- Public access block configurado y política limitada a `reportes/*`.
+- Public access block con los cuatro valores del lab y política limitada a `reportes/*` más `index.html` y `error.html`.
 - Website con `index.html` como documento de índice.
 - El verificador termina con todos los criterios en PASS.
 

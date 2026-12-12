@@ -46,6 +46,7 @@ Check "Ciclo de vida con expiracion a 30 dias en reportes/" {
     $rule = $rules | Where-Object { $_.ID -eq "expirar-reportes" }
     if (-not $rule) { throw "Falta la regla expirar-reportes" }
     if ($rule.Expiration.Days -ne 30) { throw "La expiracion no es de 30 dias" }
+    if ($rule.NoncurrentVersionExpiration.NoncurrentDays -ne 7) { throw "Falta NoncurrentVersionExpiration de 7 dias para versiones no actuales" }
     if ($rule.Filter.Prefix -ne "reportes/") { throw "La regla no filtra por reportes/" }
 }
 Check "Cifrado por defecto AES256" {
@@ -54,19 +55,26 @@ Check "Cifrado por defecto AES256" {
     $alg = $enc.Rules[0].ApplyServerSideEncryptionByDefault.SSEAlgorithm
     if ($alg -ne "AES256") { throw "El algoritmo es $alg, se esperaba AES256" }
 }
-Check "Public access block configurado" {
+Check "Public access block con los cuatro valores del lab" {
     $pab = (& $aws s3api get-public-access-block --bucket $bucket --output json | ConvertFrom-Json).PublicAccessBlockConfiguration
     if ($LASTEXITCODE -ne 0) { throw "No hay public access block" }
     if ($pab.BlockPublicAcls -ne $true) { throw "BlockPublicAcls deberia ser true" }
+    if ($pab.IgnorePublicAcls -ne $true) { throw "IgnorePublicAcls deberia ser true" }
     if ($pab.BlockPublicPolicy -ne $false) { throw "BlockPublicPolicy deberia ser false para permitir la politica del lab" }
+    if ($pab.RestrictPublicBuckets -ne $false) { throw "RestrictPublicBuckets deberia ser false para permitir la politica del lab" }
 }
-Check "Politica de bucket acotada a reportes/*" {
+Check "Politica de bucket acotada al sitio y a reportes" {
     $raw = & $aws s3api get-bucket-policy --bucket $bucket --query Policy --output text
     if ($LASTEXITCODE -ne 0) { throw "No hay politica de bucket" }
     $policy = $raw | ConvertFrom-Json
+    $actions = @($policy.Statement | ForEach-Object { $_.Action }) | ForEach-Object { $_ }
+    if ($actions -match "\*") { throw "La politica permite acciones comodin" }
+    if (-not ($actions -contains "s3:GetObject")) { throw "La politica no permite s3:GetObject" }
     $resources = @($policy.Statement | ForEach-Object { $_.Resource }) | ForEach-Object { $_ }
     if ($resources -contains "*") { throw "La politica permite Resource '*' (demasiado amplia)" }
     if (-not ($resources -match "reportes/\*")) { throw "La politica no cubre reportes/*" }
+    if (-not ($resources -match "index\.html")) { throw "La politica no cubre index.html" }
+    if (-not ($resources -match "error\.html")) { throw "La politica no cubre error.html" }
 }
 Check "Sitio estatico con index.html" {
     $site = & $aws s3api get-bucket-website --bucket $bucket --output json | ConvertFrom-Json
