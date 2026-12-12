@@ -8,3 +8,4 @@ Remove-Item Env:AWS_CA_BUNDLE -ErrorAction SilentlyContinue
 $env:AWS_PAGER = ""
 
 Write-Host "Entorno Floci activo: $env:AWS_ENDPOINT_URL (region $env:AWS_DEFAULT_REGION)"
+. "$PSScriptRoot\aws-guard.ps1"

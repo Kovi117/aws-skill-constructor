@@ -16,3 +16,4 @@ $env:AWS_CA_BUNDLE = Join-Path $base "ca.pem"
 $env:AWS_PAGER = ""
 
 Write-Host "Entorno AWS Emulator activo: $env:AWS_ENDPOINT_URL (region $env:AWS_DEFAULT_REGION)"
+. "$PSScriptRoot\aws-guard.ps1"

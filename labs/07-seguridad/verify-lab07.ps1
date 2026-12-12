@@ -7,7 +7,8 @@ if (-not (Test-Path $aws)) {
     $cmd = Get-Command aws -ErrorAction SilentlyContinue
     if ($cmd) { $aws = $cmd.Source } else { Write-Host "[FAIL] AWS CLI no encontrada"; exit 1 }
 }
-if (-not $env:AWS_ENDPOINT_URL) { Write-Host "[FAIL] Carga el entorno: . .\scripts\use-aws-emulator.ps1"; exit 1 }
+& (Join-Path $PSScriptRoot "..\..\scripts\assert-entorno-local.ps1")
+if ($LASTEXITCODE -ne 0) { exit 1 }
 
 $script:ok = 0
 $script:fail = 0
