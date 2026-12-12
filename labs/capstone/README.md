@@ -42,11 +42,20 @@ $qarn = aws sqs get-queue-attributes --queue-url $queue --attribute-names QueueA
 $trust = '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
 $trust | Set-Content -Encoding ascii "$dir\trust.json"
 $roleArn = aws iam create-role --role-name nimbus-procesador-rol --assume-role-policy-document "file://$($dir -replace '\\','/')/trust.json" --query Role.Arn --output text
-$perm = '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["dynamodb:PutItem","sns:Publish","sqs:ReceiveMessage","sqs:DeleteMessage","sqs:GetQueueAttributes"],"Resource":"*"}]}'
+$account = aws sts get-caller-identity --query Account --output text
+$perm = @"
+{"Version":"2012-10-17","Statement":[
+  {"Effect":"Allow","Action":"dynamodb:PutItem","Resource":"arn:aws:dynamodb:us-east-1:${account}:table/nimbus-pedidos"},
+  {"Effect":"Allow","Action":"sns:Publish","Resource":"$topic"},
+  {"Effect":"Allow","Action":["sqs:ReceiveMessage","sqs:DeleteMessage","sqs:GetQueueAttributes"],"Resource":"$qarn"}
+]}
+"@
 $perm | Set-Content -Encoding ascii "$dir\perm.json"
 $procArn = aws iam create-policy --policy-name nimbus-procesador-politica --policy-document "file://$($dir -replace '\\','/')/perm.json" --query Policy.Arn --output text
 aws iam attach-role-policy --role-name nimbus-procesador-rol --policy-arn $procArn
 ```
+
+Cada permiso se limita a su recurso: la tabla, el topic y la cola. `Resource: "*"` solo se usa cuando la acción no admite un ARN concreto, y se documenta por qué.
 
 ## 3. La función
 
@@ -93,6 +102,9 @@ aws sqs send-message --queue-url $queue --message-body "file://$($dir -replace '
 Start-Sleep -Seconds 6
 aws dynamodb scan --table-name nimbus-pedidos --query "Items[].[pedido_id.S,total.N]"
 ```
+
+> [!note] Tramo SNS
+> La función publica el evento en SNS, pero el emulador no permite observarlo: la entrega del evento queda como no probada en este entorno.
 
 > [!warning] El cuerpo va en archivo
 > PowerShell 5.1 altera las comillas dobles al pasar JSON a programas nativos, y la Lambda recibiría un JSON inválido. Por eso `--message-body` apunta a un archivo con `file://`.
