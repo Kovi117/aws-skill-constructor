@@ -41,7 +41,13 @@ $queue = aws sqs create-queue --queue-name nimbus-cola --query QueueUrl --output
 $qarn = aws sqs get-queue-attributes --queue-url $queue --attribute-names QueueArn --query "Attributes.QueueArn" --output text
 $subArn = aws sns subscribe --topic-arn $topic --protocol sqs --notification-endpoint $qarn --query SubscriptionArn --output text
 aws sns list-subscriptions --query "Subscriptions[].[Protocol,Endpoint]"
+$queuePolicy = '{"Version":"2012-10-17","Statement":[{"Sid":"PermitirSNS","Effect":"Allow","Principal":{"Service":"sns.amazonaws.com"},"Action":"sqs:SendMessage","Resource":"' + $qarn + '","Condition":{"ArnEquals":{"aws:SourceArn":"' + $topic + '"}}}]}'
+@{ Policy = $queuePolicy } | ConvertTo-Json | Set-Content -Encoding ascii "$env:TEMP\queue-attrs.json"
+aws sqs set-queue-attributes --queue-url $queue --attributes "file://$($env:TEMP -replace '\\','/')/queue-attrs.json"
+aws sqs get-queue-attributes --queue-url $queue --attribute-names Policy --query "Attributes.Policy" --output text
 ```
+
+En AWS real la suscripción no basta: la cola debe autorizar a `sns.amazonaws.com` a escribir en ella, y la condición `aws:SourceArn` limita la entrega a tu topic (otro topic no podría inyectar mensajes).
 
 > [!warning] Límite del emulador
 > El emulador guarda la suscripción y acepta `publish`, pero no entrega el mensaje de SNS a SQS. Se valida la configuración del fanout, no la entrega. El envío directo a SQS sí funciona (paso 5).
@@ -71,6 +77,7 @@ Con 120 por encima del umbral de 100, la alarma pasa a `ALARM`.
 aws sqs send-message --queue-url $queue --message-body "latencia alta en Nimbus" --query MessageId
 aws sqs receive-message --queue-url $queue --max-number-of-messages 1 --query "Messages[].Body"
 aws logs create-log-group --log-group-name /nimbus/app
+aws logs put-retention-policy --log-group-name /nimbus/app --retention-in-days 7
 aws logs create-log-stream --log-group-name /nimbus/app --log-stream-name sesion-1
 $ts = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
 "[{`"timestamp`":$ts,`"message`":`"Latencia alta detectada`"}]" | Set-Content -Encoding ascii "$env:TEMP\log-events.json"
@@ -104,9 +111,9 @@ Pega al tutor:
 
 ## Criterios de aceptación
 
-- Topic SNS `nimbus-alertas` con suscripción SQS a `nimbus-cola`.
+- Topic SNS `nimbus-alertas` con suscripción SQS a `nimbus-cola` y cola autorizada a SNS.
 - Métrica `Latencia` consultable y alarma `latencia-alta` en estado ALARM con acción SNS.
-- Grupo de logs `/nimbus/app` con el evento de latencia.
+- Grupo de logs `/nimbus/app` con el evento de latencia y retención de 7 días.
 - El verificador termina con todos los criterios en PASS.
 
 ## Rúbrica (100 puntos)

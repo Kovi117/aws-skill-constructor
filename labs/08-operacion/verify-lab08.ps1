@@ -37,6 +37,14 @@ Check "Suscripcion SQS nimbus-cola en el topic" {
     $match = $subs | Where-Object { $_.Protocol -eq "sqs" -and $_.Endpoint -match "nimbus-cola" }
     if (-not $match) { throw "No hay suscripcion sqs hacia nimbus-cola" }
 }
+Check "Politica de la cola autoriza a SNS del topic" {
+    $queue = & $aws sqs get-queue-url --queue-name nimbus-cola --query QueueUrl --output text
+    if ($LASTEXITCODE -ne 0) { throw "La cola no existe" }
+    $attrs = (& $aws sqs get-queue-attributes --queue-url $queue --attribute-names Policy --output json | ConvertFrom-Json).Attributes
+    if (-not $attrs.Policy) { throw "La cola no tiene politica" }
+    if ($attrs.Policy -notmatch "sns\.amazonaws\.com") { throw "No autoriza a sns.amazonaws.com" }
+    if ($attrs.Policy -notmatch "nimbus-alertas") { throw "No esta acotada al topic nimbus-alertas" }
+}
 Check "Metrica Latencia con datos" {
     $start = (Get-Date).AddMinutes(-15).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     $end = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
@@ -54,6 +62,8 @@ Check "Log group /nimbus/app con el evento" {
     $messages = & $aws logs get-log-events --log-group-name /nimbus/app --log-stream-name sesion-1 --query "events[].message" --output text
     if ($LASTEXITCODE -ne 0) { throw "No se pudieron leer los logs" }
     if (($messages -join " ") -notmatch "Latencia alta") { throw "El evento esperado no esta en los logs" }
+    $retention = & $aws logs describe-log-groups --log-group-name-prefix /nimbus/app --query "logGroups[?logGroupName=='/nimbus/app'].retentionInDays | [0]" --output text
+    if ($retention -ne "7") { throw "Retencion de logs: $retention (se espera 7 dias)" }
 }
 
 Write-Host ""
