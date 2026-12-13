@@ -80,6 +80,20 @@ Instalación desde cero: `docs/instalacion.md` o el script `.\scripts\setup-ento
 
 Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, rúbrica y un script verificador (`verify-labXX.ps1`). El tutor corrige con la evidencia que le pegues.
 
+## Progreso local (API + SQLite)
+
+El manifiesto del curso está en `course/course.json`: fuente única de labs, módulos del curso, verificadores y pesos de nota. Una API local mínima en Python (solo biblioteca estándar) guarda progreso, intentos y preferencias en SQLite:
+
+```powershell
+python app\api\server.py
+# abre http://127.0.0.1:8765
+```
+
+- `GET /api/course`, `/api/progress`, `/api/history`, `/api/export`, `/api/prefs`.
+- `POST /api/progress` con `{lab_id, estado, nota, evidencia}` y `POST /api/prefs` con `{clave, valor}`.
+- La base `app/api/progreso.db` es local y está ignorada por git.
+- La interfaz es HTML y JavaScript simple (`app/index.html`); la app React sigue pendiente de decisión.
+
 ## Entornos de prueba
 
 - **AWS Emulator oficial** (`aws/aws-emulator`, 1.0.1214): principal. Control plane fiel medido contra AWS, en `https://127.0.0.1:9297`.

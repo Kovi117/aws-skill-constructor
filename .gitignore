@@ -11,6 +11,7 @@ tmp/
 *.log
 .archify/
 .tools/
+app/api/progreso.db
 artifact/diagrams/*.finalize.json
 artifact/diagrams/*.finalize-summary.json
 artifact/diagrams/*.browser-check.json

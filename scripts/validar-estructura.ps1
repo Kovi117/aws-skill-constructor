@@ -38,6 +38,17 @@ foreach ($f in Get-ChildItem (Join-Path $raiz "labs") -Recurse -Filter "verify-*
     if ((Get-Content $f.FullName -Raw) -notmatch "assert-entorno-local") { $errores += "Verificador sin preflight: $($f.FullName.Replace($raiz + '\', ''))" }
 }
 
+# 6. Manifiesto del curso coherente con las carpetas de labs
+$manifiesto = Get-Content (Join-Path $raiz "course\course.json") -Raw | ConvertFrom-Json
+$rutas = @($manifiesto.labs | ForEach-Object { $_.ruta })
+foreach ($lab in Get-ChildItem (Join-Path $raiz "labs") -Directory) {
+    $rel = "labs/$($lab.Name)"
+    if ($rutas -notcontains $rel) { $errores += "Lab fuera del manifiesto: $rel" }
+}
+foreach ($ruta in $rutas) {
+    if (-not (Test-Path (Join-Path $raiz $ruta))) { $errores += "Ruta del manifiesto no existe: $ruta" }
+}
+
 if ($errores.Count -gt 0) {
     Write-Host "[FAIL] Estructura con $($errores.Count) error(es):"
     $errores | ForEach-Object { Write-Host "  - $_" }

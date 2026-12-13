@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus · Progreso del curso</title>
+<style>
+  :root {
+    --bg: #f7f7f4; --panel: #ffffff; --text: #1c1e21; --muted: #5b6470;
+    --line: #dde1e6; --accent: #0b6e4f; --bad: #a12c2c;
+  }
+  html[data-theme="dark"] {
+    --bg: #14171a; --panel: #1c2126; --text: #e6e9ec; --muted: #9aa4ae;
+    --line: #2c343b; --accent: #57c99e; --bad: #f08a8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 880px; margin: 0 auto; padding: 24px 20px 8px; }
+  h1 { font-size: 22px; margin: 0; }
+  h2 { font-size: 17px; margin: 26px 0 10px; }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 20px 50px; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 600; }
+  select, input[type="number"] { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; }
+  input[type="number"] { width: 80px; }
+  #resumen { color: var(--muted); }
+  #historial { list-style: none; padding: 0; font-size: 13px; color: var(--muted); }
+  #historial li { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .aviso { color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Progreso del curso</h1>
+  <button id="tema">Modo oscuro</button>
+</header>
+<main>
+  <p id="resumen">Cargando…</p>
+  <table>
+    <thead><tr><th>Lab</th><th>Estado</th><th>Nota</th><th></th></tr></thead>
+    <tbody id="labs"></tbody>
+  </table>
+  <h2>Historial de intentos</h2>
+  <ul id="historial"></ul>
+  <h2>Respaldo</h2>
+  <button id="exportar">Exportar JSON</button>
+</main>
+<script>
+const ESTADOS = ["no-iniciado", "en-progreso", "pendiente-revision", "aprobado", "reprobado", "limitado"];
+
+async function api(ruta, opciones) {
+  const r = await fetch(ruta, opciones);
+  if (!r.ok) throw new Error("HTTP " + r.status + " en " + ruta);
+  return r.json();
+}
+
+async function cargar() {
+  try {
+    const curso = await api("/api/course");
+    const progreso = await api("/api/progress");
+    const porLab = Object.fromEntries(progreso.map(p => [p.lab_id, p]));
+    const tbody = document.querySelector("#labs");
+    tbody.innerHTML = "";
+    for (const lab of curso.labs) {
+      const p = porLab[lab.id] || { estado: "no-iniciado", nota: null };
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + lab.titulo + "</td>" +
+        "<td><select data-lab=\"" + lab.id + "\">" +
+        ESTADOS.map(e => "<option " + (e === p.estado ? "selected" : "") + ">" + e + "</option>").join("") +
+        "</select></td>" +
+        "<td><input type=\"number\" min=\"0\" max=\"100\" data-nota=\"" + lab.id + "\" value=\"" + (p.nota ?? "") + "\"></td>" +
+        "<td><button data-guardar=\"" + lab.id + "\">Guardar</button></td>";
+      tbody.appendChild(tr);
+    }
+    const aprobados = progreso.filter(p => p.estado === "aprobado").length;
+    document.querySelector("#resumen").textContent = aprobados + " de " + curso.labs.length + " labs aprobados";
+    document.querySelectorAll("[data-guardar]").forEach(b => b.addEventListener("click", async () => {
+      const id = b.dataset.guardar;
+      const estado = document.querySelector("select[data-lab=\"" + id + "\"]").value;
+      const texto = document.querySelector("input[data-nota=\"" + id + "\"]").value;
+      const nota = texto === "" ? null : parseInt(texto, 10);
+      await api("/api/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lab_id: id, estado: estado, nota: nota })
+      });
+      cargar();
+    }));
+    const hist = await api("/api/history");
+    document.querySelector("#historial").innerHTML = hist.length
+      ? hist.map(h => "<li>" + h.fecha + " · " + h.lab_id + " · " + h.estado + (h.nota === null ? "" : " · " + h.nota) + "</li>").join("")
+      : "<li>Sin intentos registrados.</li>";
+  } catch (e) {
+    document.querySelector("#resumen").innerHTML = "<span class=\"aviso\">No pude hablar con la API: " + e.message + ". Arranca <code>python app\\api\\server.py</code>.</span>";
+  }
+}
+
+document.querySelector("#exportar").addEventListener("click", async () => {
+  const datos = await api("/api/export");
+  const blob = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "progreso-nimbus.json";
+  a.click();
+});
+
+// El tema se guarda en la base (servidor), no solo en el navegador.
+function pintarBoton() {
+  document.querySelector("#tema").textContent =
+    document.documentElement.dataset.theme === "dark" ? "Modo claro" : "Modo oscuro";
+}
+async function initTema() {
+  try {
+    const prefs = await api("/api/prefs");
+    if (prefs.tema) document.documentElement.dataset.theme = prefs.tema;
+  } catch (_) { /* la API decide el tema; sin ella se queda el claro */ }
+  pintarBoton();
+}
+document.querySelector("#tema").addEventListener("click", async () => {
+  const nuevo = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nuevo;
+  pintarBoton();
+  await api("/api/prefs", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ clave: "tema", valor: nuevo })
+  });
+});
+
+initTema();
+cargar();
+</script>
+</body>
+</html>

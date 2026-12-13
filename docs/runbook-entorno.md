@@ -60,6 +60,19 @@ docker stop floci aws-emulator
 Remove-Item -Recurse -Force "$env:USERPROFILE\.aws\emulator"   # solo si no lo vas a usar más
 ```
 
+## API de progreso
+
+```powershell
+python app\api\server.py        # escucha en 127.0.0.1:8765
+# en otra terminal:
+Invoke-RestMethod http://127.0.0.1:8765/api/course
+```
+
+- Interfaz: http://127.0.0.1:8765
+- Base: `app\api\progreso.db` (SQLite). Bórrala para reiniciar el progreso.
+- Se detiene con Ctrl+C en su terminal.
+- Solo escucha en loopback y no ejecuta comandos: registra estado, notas y evidencias.
+
 ## Recolección de basura del registry
 
 El registry guarda capas direccionadas por contenido (un blob por contenido, compartido entre imágenes) y los manifiestos y etiquetas que las referencian. Borrar una etiqueta con la API (`DELETE /v2/<repo>/manifests/<digest>`, con `REGISTRY_STORAGE_DELETE_ENABLED=true`) solo elimina la referencia: los blobs quedan huérfanos y siguen ocupando espacio.
