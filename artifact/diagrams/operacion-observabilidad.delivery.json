@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\dataflow-operacion-observabilidad-20261209-221102\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\operacion-observabilidad.html",
+  "input": "<repo>\\.archify\\dataflow-operacion-observabilidad-20261209-221102\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\operacion-observabilidad.html",
   "specification": {
     "sha256": "6386b836c642b04d3bdefc050a0a6dafde8e3bf2af1e6a6a8404d29285f862a4",
     "bytes": 3133

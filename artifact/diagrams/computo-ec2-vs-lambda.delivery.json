@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-computo-ec2-lambda-20261209-205247\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\computo-ec2-vs-lambda.html",
+  "input": "<repo>\\.archify\\architecture-computo-ec2-lambda-20261209-205247\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\computo-ec2-vs-lambda.html",
   "specification": {
     "sha256": "f980f9089b3d0d6fd07e3c7d13bc2a4132a9e79e7b224010ddba7c273d617fa5",
     "bytes": 1844

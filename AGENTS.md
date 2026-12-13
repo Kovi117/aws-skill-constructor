@@ -9,7 +9,7 @@ Objetivo: ruta de laboratorio práctico del curso AWS Cloud Practitioner Essenti
 
 Repositorio: https://github.com/Kovi117/aws-skill-constructor (privado).
 
-Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, dentro de la bóveda de Obsidian.
+Ubicación local: `<repo>`, dentro de la bóveda de Obsidian.
 
 ## Estado
 

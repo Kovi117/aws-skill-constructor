@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-vpc-nimbus-20261209-210039\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\vpc-nimbus.html",
+  "input": "<repo>\\.archify\\architecture-vpc-nimbus-20261209-210039\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\vpc-nimbus.html",
   "specification": {
     "sha256": "27ca8a80c0430eb64229722505aa6c4d771e46947a59bc1eedad4d5021937a65",
     "bytes": 2098

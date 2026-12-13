@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "workflow",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\workflow-ruta-aprendizaje-20261209-203312\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\ruta-de-aprendizaje.html",
+  "input": "<repo>\\.archify\\workflow-ruta-aprendizaje-20261209-203312\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\ruta-de-aprendizaje.html",
   "specification": {
     "sha256": "fd3310d97f95c650f44e36836048fa3374ee09a5d8a4cb9aa4562ac10a485dd9",
     "bytes": 4115

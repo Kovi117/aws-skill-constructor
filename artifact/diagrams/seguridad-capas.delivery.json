@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-seguridad-capas-20261209-220136\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\seguridad-capas.html",
+  "input": "<repo>\\.archify\\architecture-seguridad-capas-20261209-220136\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\seguridad-capas.html",
   "specification": {
     "sha256": "46a093272cbfe156c3748d97893d3adf7a982271fbaa70c6c73e91929d7d2b63",
     "bytes": 2294

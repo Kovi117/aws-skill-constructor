@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\dataflow-analitica-data-lake-20261209-213804\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\analitica-data-lake.html",
+  "input": "<repo>\\.archify\\dataflow-analitica-data-lake-20261209-213804\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\analitica-data-lake.html",
   "specification": {
     "sha256": "cc8076458dee02363ef46d3598f9b4508882b00fdeabc6882f2fc7864906d509",
     "bytes": 3157

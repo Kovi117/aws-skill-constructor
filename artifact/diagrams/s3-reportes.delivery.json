@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-s3-reportes-20261209-211043\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\s3-reportes.html",
+  "input": "<repo>\\.archify\\architecture-s3-reportes-20261209-211043\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\s3-reportes.html",
   "specification": {
     "sha256": "e02cd6b6c79e148df69c13652d440b867717673477ec47ec21d231d28a975f1a",
     "bytes": 2139

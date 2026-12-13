@@ -4,8 +4,8 @@
   "status": "current",
   "command": "deliver",
   "type": "architecture",
-  "input": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\.archify\\architecture-bases-de-datos-20261209-211837\\candidate.json",
-  "output": "C:\\Users\\kevin\\Projects\\Kev projects\\AWS Skill constructor\\artifact\\diagrams\\bases-de-datos.html",
+  "input": "<repo>\\.archify\\architecture-bases-de-datos-20261209-211837\\candidate.json",
+  "output": "<repo>\\artifact\\diagrams\\bases-de-datos.html",
   "specification": {
     "sha256": "10081c9df152c5005eedfd5f3bc1d77689de1f7d683d7e92de172107d0d1bc55",
     "bytes": 2063
