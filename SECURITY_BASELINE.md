@@ -67,6 +67,12 @@ Credenciales dummy: el emulador oficial las genera en `~\.aws\emulator\9297\emul
 - Veredicto: aprobado con reservas.
 - Reservas: no es una auditoría línea por línea de 671 archivos; incluye bundles de terceros (three.js, compilador de TypeScript); corre con los permisos del usuario. Repetir la revisión al actualizar de versión y no usarla con contenido no confiable.
 
+## Herramientas de desarrollo (PSScriptAnalyzer 1.25.0, Pester 6.3.0)
+
+- Fuente / Alcance: PSGallery (módulos oficiales de Microsoft/PowerShell). Uso local de desarrollo para lint y pruebas; no se ejecutan en los labs ni se distribuyen al alumno.
+- Veredicto: aprobado con reservas.
+- Reservas: sin revisión de código exhaustiva; se usan versiones fijas y no se les pasan datos no confiables.
+
 ---
 
 > Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[AGENTS]]

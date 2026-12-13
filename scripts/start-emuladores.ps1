@@ -17,7 +17,7 @@ function Resolve-EmulatorImage([string]$registryRef, [string]$localRef) {
     if (Test-Image $localRef) { return $localRef }
     throw "Falta la imagen $localRef. Ejecuta .\scripts\setup-entorno.ps1"
 }
-function Wait-Sts([string]$endpoint) {
+function Wait-EmulatorReady([string]$endpoint) {
     $aws = "C:\Program Files\Amazon\AWSCLIV2\aws.exe"
     if (-not (Test-Path $aws)) {
         $c = Get-Command aws.exe -ErrorAction SilentlyContinue
@@ -73,8 +73,8 @@ $prev = @{
     ep = $env:AWS_ENDPOINT_URL; ca = $env:AWS_CA_BUNDLE; region = $env:AWS_DEFAULT_REGION
 }
 try {
-    $okAws = Wait-Sts "https://127.0.0.1:9297"
-    $okFloci = Wait-Sts "http://127.0.0.1:4566"
+    $okAws = Wait-EmulatorReady "https://127.0.0.1:9297"
+    $okFloci = Wait-EmulatorReady "http://127.0.0.1:4566"
 } finally {
     $env:AWS_ACCESS_KEY_ID = $prev.id
     $env:AWS_SECRET_ACCESS_KEY = $prev.secret

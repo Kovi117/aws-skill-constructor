@@ -1,4 +1,4 @@
-# Verificador del Lab 2: EC2 en ejecución con tag, SG con HTTP y Lambda invocable.
+# Verificador del Lab 2: EC2 en ejecucion con tag, SG con HTTP y Lambda invocable.
 # Uso: .\labs\02-computo\verify-lab02.ps1  (con el entorno del emulador cargado)
 $ErrorActionPreference = "Continue"
 
@@ -44,7 +44,7 @@ Check "Security group nimbus-web-sg existe" { & $aws ec2 describe-security-group
 Check "Puerto 80 abierto en el security group" {
     $ports = & $aws ec2 describe-security-groups --group-names nimbus-web-sg --query "SecurityGroups[].IpPermissions[].FromPort" --output text
     if ($LASTEXITCODE -ne 0) { throw "No se pudo leer el security group" }
-    if (($ports -join " ") -notmatch "80") { throw "El puerto 80 no está abierto" }
+    if (($ports -join " ") -notmatch "80") { throw "El puerto 80 no esta abierto" }
 }
 Check "Funcion Lambda nimbus-hello existe" { & $aws lambda get-function --function-name nimbus-hello }
 Check "Lambda invocada con exito" {

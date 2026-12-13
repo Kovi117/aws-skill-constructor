@@ -30,6 +30,7 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 > - Lab 9 (costos y migración) escrito con plantilla de entrega y verificador de completitud (8/8 PASS con una entrega de ejemplo); diagrama `artifact/diagrams/migracion-7rs.html` validado. Con este están los 10 labs de la ruta.
 > - Examen medio y capstone escritos y probados: reto de staging 4/4 (50/50) y pipeline SQS → Lambda → DynamoDB con verificador 6/6; diagrama `artifact/diagrams/capstone-pedidos.html` validado.
 > - Artefacto interactivo `artifact/index.html` construido y verificado en navegador (12 tarjetas, 41 bloques plegables, sin errores de consola). Tutor reconstruido con registro de notas y calificación final integrada (probado: 85.15 con notas de ejemplo).
+> - Lote D: CI en GitHub Actions (analizador estático con PSScriptAnalyzer 1.25.0, validador de estructura y Pester 6.3.0), validado en local: 0 hallazgos, estructura OK y 4/4 pruebas.
 
 ## Principios
 

@@ -60,6 +60,30 @@ docker stop floci aws-emulator
 Remove-Item -Recurse -Force "$env:USERPROFILE\.aws\emulator"   # solo si no lo vas a usar más
 ```
 
+## Recolección de basura del registry
+
+El registry guarda capas direccionadas por contenido (un blob por contenido, compartido entre imágenes) y los manifiestos y etiquetas que las referencian. Borrar una etiqueta con la API (`DELETE /v2/<repo>/manifests/<digest>`, con `REGISTRY_STORAGE_DELETE_ENABLED=true`) solo elimina la referencia: los blobs quedan huérfanos y siguen ocupando espacio.
+
+La recolección (`registry garbage-collect`) recorre los manifiestos vivos y elimina los blobs sin referencia. Reglas:
+
+- Ejecútala con el registry parado: si un push coincide con la limpieza, puede borrar capas recién subidas.
+- Es irreversible: lo borrado no se recupera.
+- A veces hace falta una segunda pasada: la primera borra el manifiesto y la segunda las capas que solo él referenciaba.
+
+Procedimiento usado el 2026-12-13 (volumen `registry_registry-data`):
+
+```powershell
+# 1. Borra el manifiesto de la etiqueta que sobra
+$headers = @{ Accept = "application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json" }
+$digest = (Invoke-WebRequest "http://127.0.0.1:5000/v2/aws-emulator/manifests/1.0.1111" -Method Head -Headers $headers -UseBasicParsing).Headers["Docker-Content-Digest"]
+Invoke-WebRequest "http://127.0.0.1:5000/v2/aws-emulator/manifests/$digest" -Method Delete -UseBasicParsing
+
+# 2. Recolecta con el registry parado
+docker stop registry
+docker run --rm -v registry_registry-data:/var/lib/registry registry:2 garbage-collect /etc/docker/registry/config.yml
+docker start registry
+```
+
 ---
 
 > Conexiones: [[AWS Skill constructor]] · [[PLAN]] · [[AGENTS]]

@@ -31,7 +31,7 @@ $vpc = ""
 try {
     $vpc = ((& $aws ec2 describe-vpcs --output json | ConvertFrom-Json).Vpcs |
         Where-Object { $_.CidrBlock -eq "10.0.0.0/16" } | Select-Object -First 1).VpcId
-} catch {}
+} catch { $vpc = "" }
 if (-not $vpc) { $vpc = "" }
 
 Check "VPC 10.0.0.0/16 existe" {

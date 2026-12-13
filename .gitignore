@@ -10,6 +10,7 @@ secrets/
 tmp/
 *.log
 .archify/
+.tools/
 artifact/diagrams/*.finalize.json
 artifact/diagrams/*.finalize-summary.json
 artifact/diagrams/*.browser-check.json

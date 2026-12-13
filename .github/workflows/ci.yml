@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: windows-latest
+    steps:
+      # Fijar acciones por SHA en un repo de producción; aqui se usa la version mayor.
+      - uses: actions/checkout@v4
+
+      - name: Instalar modulos
+        shell: powershell
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Force -Scope CurrentUser
+          Install-Module Pester -RequiredVersion 6.3.0 -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Analisis estatico
+        shell: powershell
+        run: |
+          Import-Module PSScriptAnalyzer
+          $r = @()
+          foreach ($dir in @("scripts", "labs", "tests")) {
+            $r += Invoke-ScriptAnalyzer -Path $dir -Recurse -Settings .\PSScriptAnalyzerSettings.psd1
+          }
+          if ($r.Count -gt 0) {
+            $r | Format-Table RuleName, ScriptName, LineNumber, Message -Wrap -AutoSize | Out-String | Write-Host
+            exit 1
+          }
+          Write-Host "Sin hallazgos."
+
+      - name: Estructura del repositorio
+        shell: powershell
+        run: .\scripts\validar-estructura.ps1
+
+      - name: Pruebas Pester
+        shell: powershell
+        run: |
+          Import-Module Pester -RequiredVersion 6.3.0
+          $res = Invoke-Pester -Path .\tests -PassThru
+          if ($res.FailedCount -gt 0) { exit 1 }

@@ -24,10 +24,10 @@ Check "Seccion Inventario y costos" {
     if ($content -notmatch "(?m)^## Inventario y costos") { throw "Falta la seccion ## Inventario y costos" }
 }
 Check "Seccion Comparacion de escenarios" {
-    if ($content -notmatch "(?m)^## Comparaci[oó]n de escenarios") { throw "Falta la seccion de comparacion" }
+    if ($content -notmatch "(?m)^## Comparaci\S*n de escenarios") { throw "Falta la seccion de comparacion" }
 }
 Check "Seccion Estrategia de migracion" {
-    if ($content -notmatch "(?m)^## Estrategia de migraci[oó]n") { throw "Falta la seccion de estrategia" }
+    if ($content -notmatch "(?m)^## Estrategia de migraci\S*n") { throw "Falta la seccion de estrategia" }
 }
 Check "Tabla con al menos 6 recursos y fila con cifras" {
     $rows = ($content -split "`n") | Where-Object { $_ -match "^\|\s*[^|]+\|\s*\d" }
@@ -50,7 +50,7 @@ Check "Al menos 4 componentes con estrategia de las 7 Rs" {
 }
 Check "Supuestos documentados" {
     if ($content -notmatch "(?m)^## Supuestos") { throw "Falta la seccion ## Supuestos" }
-    if ($content -notmatch "us-east-1|regi[oó]n") { throw "Indica la region usada" }
+    if ($content -notmatch "us-east-1|regi\S*n") { throw "Indica la region usada" }
     if ($content -notmatch "\d{4}-\d{2}-\d{2}") { throw "Indica la fecha de consulta de precios" }
 }
 
