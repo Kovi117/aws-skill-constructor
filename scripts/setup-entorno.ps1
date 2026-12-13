@@ -7,11 +7,12 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path $PSScriptRoot -Parent
+. "$PSScriptRoot\emulador-version.ps1"
 
 function Paso([string]$texto) { Write-Host ""; Write-Host "== $texto ==" }
 function Test-Image([string]$ref) {
-    docker image inspect $ref *> $null
-    return ($LASTEXITCODE -eq 0)
+    $id = docker images -q $ref
+    return [bool]$id
 }
 function Test-ContainerRunning([string]$name) {
     $running = docker ps --filter "name=^/$name$" --format "{{.Names}}"
@@ -19,7 +20,7 @@ function Test-ContainerRunning([string]$name) {
 }
 
 Paso "1/6 Docker"
-docker info --format "{{.ServerVersion}}" 2>$null | Out-Null
+docker info --format "{{.ServerVersion}}" 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0 -and $StartDocker) {
     $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs\DockerDesktop" -Filter "Docker Desktop.exe" -Recurse -ErrorAction SilentlyContinue |
         Select-Object -First 1 -ExpandProperty FullName
@@ -30,7 +31,7 @@ if ($LASTEXITCODE -ne 0 -and $StartDocker) {
         Start-Sleep -Seconds 2
     }
 }
-docker info --format "{{.ServerVersion}}" 2>$null | Out-Null
+docker info --format "{{.ServerVersion}}" 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Docker no esta corriendo. Abre Docker Desktop o repite con -StartDocker." }
 Write-Host "OK: Docker $(docker info --format '{{.ServerVersion}}')"
 
@@ -53,19 +54,32 @@ Write-Host "OK: $aws"
 
 Paso "3/6 Imagenes de los emuladores"
 $regUp = Test-ContainerRunning "registry"
-if (-not (Test-Image "127.0.0.1:5000/floci:2.6.0") -and -not (Test-Image "floci/floci:2.6.0")) { docker pull floci/floci:2.6.0 }
-if (-not (Test-Image "127.0.0.1:5000/aws-emulator:1.0.1111") -and -not (Test-Image "aws-emulator:1.0.1111")) {
-    docker build -t aws-emulator:1.0.1111 -f "$PSScriptRoot\emulator\Dockerfile" "$PSScriptRoot\emulator"
+if (-not (Test-Image "127.0.0.1:5000/floci:2.6.0") -and -not (Test-Image "floci/floci:2.6.0")) {
+    docker pull floci/floci:2.6.0
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo descargar Floci." }
 }
+if (-not (Test-Image "127.0.0.1:5000/aws-emulator:$EmulatorVersion") -and -not (Test-Image "aws-emulator:$EmulatorVersion")) {
+    docker build -t "aws-emulator:$EmulatorVersion" -f "$PSScriptRoot\emulator\Dockerfile" "$PSScriptRoot\emulator"
+    if ($LASTEXITCODE -ne 0) { throw "Fallo el build de AWS Emulator." }
+}
+# La etiqueta debe corresponder al contenido real: el RPM viene del canal LTS.
+$version = (docker run --rm "aws-emulator:$EmulatorVersion" --version 2>&1 | Out-String)
+if ($version -notmatch [regex]::Escape($EmulatorVersion)) { throw "La imagen aws-emulator no declara la version $EmulatorVersion`: $version" }
+Write-Host "OK: aws-emulator verificado como $EmulatorVersion"
 if ($regUp) {
     $pares = @(
         @("floci/floci:2.6.0", "127.0.0.1:5000/floci:2.6.0"),
-        @("aws-emulator:1.0.1111", "127.0.0.1:5000/aws-emulator:1.0.1111")
+        @("aws-emulator:$EmulatorVersion", "127.0.0.1:5000/aws-emulator:$EmulatorVersion")
     )
     foreach ($par in $pares) {
-        if (-not (Test-Image $par[1])) {
+        if (-not (Test-Image $par[0])) { continue }
+        $localId = docker images -q --no-trunc $par[0]
+        $regId = docker images -q --no-trunc $par[1]
+        if ($localId -ne $regId) {
             docker tag $par[0] $par[1]
+            if ($LASTEXITCODE -ne 0) { throw "No se pudo etiquetar $($par[0])." }
             docker push $par[1]
+            if ($LASTEXITCODE -ne 0) { throw "No se pudo publicar $($par[1]) en el registry." }
         }
     }
     Write-Host "OK: imagenes disponibles en el registry local"
@@ -87,9 +101,15 @@ if ($SkipTutor) {
     Write-Warning "Ollama no esta instalado; el tutor queda pendiente (https://ollama.com)"
 } else {
     $modelos = (ollama list 2>$null) -join " "
-    if ($modelos -notmatch "qwen3.5:4b") { ollama pull qwen3.5:4b }
+    if ($modelos -notmatch "qwen3.5:4b") {
+        ollama pull qwen3.5:4b
+        if ($LASTEXITCODE -ne 0) { throw "Fallo ollama pull qwen3.5:4b." }
+    }
     $modelos = (ollama list 2>$null) -join " "
-    if ($modelos -notmatch "aws-tutor") { ollama create aws-tutor -f "$raiz\tutor\Modelfile" }
+    if ($modelos -notmatch "aws-tutor") {
+        ollama create aws-tutor -f "$raiz\tutor\Modelfile"
+        if ($LASTEXITCODE -ne 0) { throw "Fallo ollama create aws-tutor." }
+    }
     Write-Host "OK: tutor aws-tutor"
 }
 

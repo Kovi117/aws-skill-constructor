@@ -7,8 +7,17 @@ tags:
 
 Cómo dejar el laboratorio funcionando en otra máquina Windows, a mano o con el script de setup.
 
-> [!info] Alcance
-> Probado en Windows 11 con PowerShell 5.1, Docker Desktop y AWS CLI v2. En Linux o macOS los labs funcionan igual salvo los scripts `.ps1`, que tendrías que adaptar.
+> [!info] Alcance y plataformas
+> Probado en Windows 11 con Windows PowerShell 5.1, Docker Desktop y AWS CLI v2.
+>
+> | Plataforma | Estado |
+> |---|---|
+> | Windows 11 + Windows PowerShell 5.1 | Soportada y probada |
+> | Windows 11 + PowerShell 7 | Pendiente de pruebas específicas (`pwsh` no está instalado en la máquina de referencia) |
+> | Linux/macOS + PowerShell 7 | Experimental: los README de los labs usan sintaxis PowerShell y rutas de Windows |
+> | Docker Engine sin Docker Desktop | Sujeto a pruebas |
+>
+> Obligatorios para los labs: Docker, AWS CLI v2 y un emulador. Opcionales: Ollama (tutor), registry local (caché de imágenes) y Git (clonar y versionar).
 
 ## Requisitos
 
@@ -52,10 +61,10 @@ Después verifica:
 4. Construye el emulador oficial:
 
    ```powershell
-   docker build -t aws-emulator:1.0.1111 -f .\scripts\emulator\Dockerfile .\scripts\emulator
+   docker build -t aws-emulator:1.0.1214 -f .\scripts\emulator\Dockerfile .\scripts\emulator
    ```
 
-   Fíjate en la versión real con `docker run --rm aws-emulator:1.0.1111 --version` y etiqueta esa versión: el Dockerfile usa el canal LTS, así que una reconstrucción futura puede traer otra.
+   Fíjate en la versión real con `docker run --rm aws-emulator:1.0.1214 --version` y etiqueta esa versión: el Dockerfile usa el canal LTS, así que una reconstrucción futura puede traer otra. El script de setup lo verifica automáticamente con la versión de `scripts/emulador-version.ps1`.
 
 5. Arranca los emuladores:
 

@@ -15,7 +15,7 @@ Estado (2026-12-09): ruta completa con 10 labs, examen medio, capstone, artefact
 - Docker Desktop en marcha (los emuladores corren en contenedores).
 - AWS CLI v2 (`aws --version`). Instalada con winget: `winget install --id Amazon.AWSCLI -e`.
 - Ollama con el modelo del tutor: `ollama create aws-tutor -f tutor/Modelfile` (requiere `qwen3.5:4b` descargado).
-- Registry local de imágenes en `127.0.0.1:5000` con `aws-emulator:1.0.1111` y `floci:2.6.0`.
+- Registry local de imágenes en `127.0.0.1:5000` (opcional, caché local) con `aws-emulator:1.0.1214` y `floci:2.6.0`.
 - Git (para versionar el proyecto).
 
 ## Estructura
@@ -82,7 +82,7 @@ Cada lab incluye objetivo, escenario, pasos con comandos exactos, entregable, r�
 
 ## Entornos de prueba
 
-- **AWS Emulator oficial** (`aws/aws-emulator`, 1.0.1111): principal. Control plane fiel medido contra AWS, en `https://127.0.0.1:9297`.
+- **AWS Emulator oficial** (`aws/aws-emulator`, 1.0.1214): principal. Control plane fiel medido contra AWS, en `https://127.0.0.1:9297`.
 - **Floci** (2.6.0): respaldo. Más servicios y data plane amplio, en `http://127.0.0.1:4566`.
 - Ninguno es AWS real: no se practican facturación, soporte ni regiones reales. Para esos módulos se usa documentación y la consola real en modo lectura.
 

@@ -25,7 +25,7 @@ Fecha de las auditorías: 2026-12-08. Máquina: Windows 11, Docker 29.10.1.
 
 ---
 
-## AWS Emulator oficial (1.0.1111, imagen local `aws-emulator:1.0.1111`)
+## AWS Emulator oficial (1.0.1214, imagen local `aws-emulator:1.0.1214`)
 
 - Fuente / Alcance: https://github.com/aws/aws-emulator (CC0-1.0, AWS oficial, release del 2026-12-07). Imagen construida localmente con `scripts/emulator/Dockerfile`: base `public.ecr.aws/amazonlinux/amazonlinux:2023-minimal` (digest fijado en el build) más el RPM oficial de `downloads.aws.com`. La firma RSA del RPM está presente; la clave no está importada en la imagen base, por eso aparece el aviso NOKEY. Alcance: proyecto, local.
 - Ejecución: usuario 1000, sin privilegios extra. Publicado solo en `127.0.0.1:9297`; dentro del contenedor escucha en 0.0.0.0 porque Docker necesita mapear el puerto. TLS con CA autofirmada local (`~\.aws\emulator\9297\ca.pem`).
@@ -33,6 +33,7 @@ Fecha de las auditorías: 2026-12-08. Máquina: Windows 11, Docker 29.10.1.
 - Escaneo: trivy (CRITICAL, HIGH) con 0 hallazgos; SBOM reproducible con syft.
 - Veredicto: aprobado con reservas.
 - Reservas: proyecto joven; AWS declara que el emulador no es para producción ni para probar seguridad; no introducir datos reales. Repetir el escaneo al actualizar la versión.
+- 2026-12-12: el canal LTS pasó de 1.0.1111 a 1.0.1214; se adoptó la nueva versión tras reejecutar los smoke tests. La versión esperada vive en `scripts/emulador-version.ps1` y el setup la verifica tras cada build.
 
 ---
 
@@ -52,7 +53,7 @@ Fecha de las auditorías: 2026-12-08. Máquina: Windows 11, Docker 29.10.1.
 
 | Emulador | Endpoint | STS | S3 (mb, put, ls, get) | DynamoDB | IAM |
 |---|---|---|---|---|---|
-| AWS Emulator 1.0.1111 | https://127.0.0.1:9297 | OK | OK | OK | OK |
+| AWS Emulator 1.0.1214 | https://127.0.0.1:9297 | OK | OK | OK | OK |
 | Floci 2.6.0 | http://127.0.0.1:4566 | OK | OK | OK | OK |
 
 Credenciales dummy: el emulador oficial las genera en `~\.aws\emulator\9297\emulator_credentials` (fuera del repo); Floci usa `test`/`test`.

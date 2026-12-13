@@ -16,7 +16,7 @@ Ubicación local: `C:\Users\kevin\Projects\Kev projects\AWS Skill constructor`, 
 > [!info] Estado actual (2026-12-08)
 > - Plan aprobado por el usuario. Fase 0 completada y fase 1 completada.
 > - Decisiones: AWS Emulator oficial como principal + Floci de respaldo; AWS CLI v2 oficial; tutor sobre qwen3.5:4b; ritmo libre sin calendario.
-> - Entorno listo: AWS CLI 2.43.4; AWS Emulator 1.0.1111 en https://127.0.0.1:9297; Floci 2.6.0 en http://127.0.0.1:4566; smoke tests OK (STS, S3, DynamoDB, IAM). Detalle en `SECURITY_BASELINE.md`.
+> - Entorno listo: AWS CLI 2.43.4; AWS Emulator 1.0.1214 en https://127.0.0.1:9297; Floci 2.6.0 en http://127.0.0.1:4566; smoke tests OK (STS, S3, DynamoDB, IAM). Detalle en `SECURITY_BASELINE.md`.
 > - Mempalace disponible y operativo; la skill `security-baseline-check` está disponible y se aplicó a las imágenes.
 > - Tutor `aws-tutor` creado en Ollama desde `tutor/Modelfile` (qwen3.5:4b, contexto 16k) y probado con el prompt "iniciar".
 > - Todas las imágenes en uso salen del registry local `127.0.0.1:5000` (excepción: `registry:2`, que es el propio registry). El MCP de mempalace apunta a la imagen local en `opencode.jsonc`.
