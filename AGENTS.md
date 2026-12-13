@@ -7,7 +7,7 @@ tags:
 
 Objetivo: ruta de laboratorio práctico del curso AWS Cloud Practitioner Essentials (13 módulos) con tutor local, emuladores de AWS y evaluación objetiva.
 
-Repositorio: https://github.com/Kovi117/aws-skill-constructor (privado).
+Repositorio: https://github.com/Kovi117/aws-skill-constructor.
 
 Ubicación local: `<repo>`, dentro de la bóveda de Obsidian.
 

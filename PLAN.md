@@ -100,7 +100,7 @@ Hilo conductor: Nimbus Metrics, SaaS ficticio de métricas, que evoluciona lab a
 
 - `artifact/index.html` autocontenido y offline: ruta de aprendizaje, cheat sheet, diagramas SVG, entornos de prueba, quizzes y ejemplos.
 - Tips, comandos y soluciones dentro de `<details>` cerrados por defecto.
-- Espejo en Obsidian (bóveda `Kev projects`) con callouts plegables `> [!tip]-`, tags jerárquicos y MOC.
+- Espejo en Obsidian (bóveda de Obsidian) con callouts plegables `> [!tip]-`, tags jerárquicos y MOC.
 - Modo oscuro con preferencia en localStorage: es un artefacto estático sin servidor, excepción documentada.
 
 ## Estructura
